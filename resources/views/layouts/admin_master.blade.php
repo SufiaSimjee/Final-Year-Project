@@ -59,6 +59,18 @@ Products
                         </a>
                         <div class="sb-sidenav-menu-heading">Interface</div>
 
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSupplier" aria-expanded="false" aria-controls="collapseSupplier">
+                            <div class="sb-nav-link-icon"><i class="fas fa-truck"></i></div>
+                            Suppliers
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseSupplier" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.supplier') }}">New Supplier</a>
+                                <a class="nav-link" href="{{ route('all.suppliers') }}">Suppliers List</a>
+                            </nav>
+                        </div>
+
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts" aria-expanded="false" aria-controls="collapseProducts">
                             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
                             Products
@@ -123,18 +135,6 @@ Products
                         <div class="collapse" id="collapseAuthentication" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('all.customers') }}">Customers List</a>
-                            </nav>
-                        </div>
-
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSupplier" aria-expanded="false" aria-controls="collapseSupplier">
-                            <div class="sb-nav-link-icon"><i class="fas fa-truck"></i></div>
-                            Suppliers
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseSupplier" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('add.supplier') }}">New Supplier</a>
-                                <a class="nav-link" href="{{ route('all.suppliers') }}">Suppliers List</a>
                             </nav>
                         </div>
                     </div>

@@ -6,140 +6,79 @@ use App\Models\Customer;
 use Illuminate\Http\Request;
 
 class CustomerController extends Controller
-// {
-
-//     public function customersData(){
-//     	$customers = Customer::all();
-//     	return view('Admin.all_customers',compact('customers'));
-//     }
-
-//     public function update($id,Request $request)
-//     {
-       
-//         $customers =  Customer::find($id);
-//         $customers->name = $request->name;
-//         // $customers->email = $request->email;
-//         // $customers->password = $request->password;
-//         // $customers->gender = $request->gender;
-//         // if($request->is_active){
-//         //     $employee->is_active = 1;
-
-//         // }
-      
-//         // $employee->date_of_birth = $request->date_of_birth;
-//         // $employee->roll = $request->roll;
-
-//         if($employee->save())
-//         {
-           
-//             return redirect()->back()->with(['msg' => 1]);
-//         }
-//         else
-//         {
-//             return redirect()->back()->with(['msg' => 2]);
-//         }
-     
-//         return view('update.customer',compact('customers'));
-
-//     }
-
-//     public function edit($id){
-//         $customers = Customer::find($id);
-//         return view('edit.customer', compact('customers'));
-//     }
-    
-// }
 {
+    // Show all customers
     public function index()
     {
-        $customer = new Customer();
-        $customer = $customer->get();
-        return view('dashbord.dashbord',[
-            'customer' =>$customer
-            ]);
-
+        $customers = Customer::all();
+        return view('Admin.all_customers', compact('customers'));
     }
 
-    public function edit($id)
-    {
-        $customers = Customer::where('id' ,'=',$id)->get();
-     
-        return view('customer.edit_customer',compact('customers'));
-
-    }
-
-
+    // Show create form
     public function create()
     {
-        return view('customer.create');
-
+        return view('Admin.add_customer');
     }
 
+    // Store customer
     public function store(Request $request)
     {
-        $customer = new Customer();
-        $customer->name = $request->name;
-        $customer->email = $request->email;
-        $customer->company = $request->company;
-        $customer->address = $request->address;
-        $customer->phone = $request->phone;
-
-        $customer->save();
-        return Redirect()->route('add.customer');
-        
+        try {
+            Customer::create($request->all());
+            return redirect()->back()->with('success', 'Customer added successfully!');
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->getCode() == 23000) { // Duplicate entry
+                if (str_contains($e->getMessage(), 'customers_email_unique')) {
+                    return redirect()->back()->with('error', 'Email should be unique.')->withInput();
+                } elseif (str_contains($e->getMessage(), 'customers_phone_unique')) {
+                    return redirect()->back()->with('error', 'Phone number should be unique.')->withInput();
+                }
+            }
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.')->withInput();
+        }
     }
 
-    public function update($id,Request $request)
+    // Show edit form
+    public function edit($id)
     {
-       
-        $customer =  Customer::find($id);
-        $customer->name = $request->name;
-        $customer->email = $request->email;
-        $customer->password = $request->password;
-        $customer->gender = $request->gender;
-        if($request->is_active){
-            $customer->is_active = 1;
-
-        }
-      
-        $customer->date_of_birth = $request->date_of_birth;
-        $customer->roll = $request->roll;
-
-        if($customer->save())
-        {
-           
-            return redirect()->back()->with(['msg' => 1]);
-        }
-        else
-        {
-            return redirect()->back()->with(['msg' => 2]);
-        }
-     
-        return view('customer.edit',compact('customers'));
-
+        $customers = Customer::where('id', $id)->first();
+        return view('Admin.edit_customer', compact('customers'));
     }
 
-        
-    public function customersData(){
-        $customers = Customer::all();
-        return view('Admin.all_customers',compact('customers'));
-    }
-         
-     
-
-    public function delete($id)
+    // Update customer data
+    public function update(Request $request, $id)
     {
-        $customer =  Customer::find($id);
-        if($customer->delete())
-        {
-           
-            return redirect()->back()->with(['msg' => 1]);
-        }
-        else
-        {
-            return redirect()->back()->with(['msg' => 2]);
-        }
+        $customer = Customer::findOrFail($id);
 
+        try {
+            // Update customer data using all input from the request
+            $customer->update($request->all());
+
+            return redirect()->route('all.customers')->with('success', 'Customer updated successfully!');
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->getCode() == 23000) {
+                if (str_contains($e->getMessage(), 'customers_email_unique')) {
+                    return redirect()->back()->with('error', 'Email should be unique.')->withInput();
+                } elseif (str_contains($e->getMessage(), 'customers_phone_unique')) {
+                    return redirect()->back()->with('error', 'Phone number should be unique.')->withInput();
+                }
+                return redirect()->back()->with('error', 'Duplicate entry detected.')->withInput();
+            }
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.')->withInput();
+        }
     }
 
+
+    // Delete customer
+    public function destroy($id)
+    {
+        $customer = Customer::findOrFail($id);
+
+        try {
+            $customer->delete();
+            return redirect()->route('all.customers')->with('success', 'Customer deleted successfully!');
+        } catch (\Exception $e) {
+            return redirect()->route('all.customers')->with('error', 'Failed to delete customer. Please try again.');
+        }
+    }
 }

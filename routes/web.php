@@ -75,15 +75,35 @@ Route::get('/new-order', [OrderController::class, 'newformData'])->middleware(['
 
 Route::post('/insert-new-order', [OrderController::class, 'newStore'])->middleware(['auth']);
 
+// Optional: view all customers
+Route::get('/all-customers', [CustomerController::class, 'index'])
+    ->name('all.customers')
+    ->middleware('auth');
 
-//customer
-Route::get('/add-customer', function () {
-    return view('Admin.add_customer');
-})->middleware(['auth'])->name('add.customer');
+// Show add customer form
+Route::get('/add-customer', [CustomerController::class, 'create'])
+    ->name('add.customer')
+    ->middleware('auth');
 
-Route::post('/insert-customer', [CustomerController::class, 'store'])->middleware(['auth']);
+// Store customer
+Route::post('/insert-customer', [CustomerController::class, 'store'])
+    ->name('insert.customer')
+    ->middleware('auth');
 
-Route::get('/all-customers', [CustomerController::class, 'customersData'])->middleware(['auth'])->name('all.customers');
+// Edit customer form
+Route::get('/customers/{id}/edit', [CustomerController::class, 'edit'])
+    ->name('customers.edit')
+    ->middleware('auth');
+
+// Update customer
+Route::put('/customers/{id}', [CustomerController::class, 'update'])
+    ->name('customers.update')
+    ->middleware('auth');
+
+// Delete customer
+Route::delete('/customers/{id}', [CustomerController::class, 'destroy'])
+    ->name('customers.destroy')
+    ->middleware('auth');
 
 //supplier
 // Show all suppliers
