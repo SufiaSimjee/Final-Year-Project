@@ -43,7 +43,6 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-
 // Email Verification Routes 
 Route::middleware(['auth'])->group(function () {
 

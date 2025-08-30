@@ -10,7 +10,7 @@
                         <h1 class="text-center font-weight-light my-4"><b>Edit Brand</b></h1>
                     </div>
                     <div class="card-body">
-                        <x
+                        <x-alert-errors />
                         <form method="POST" action="{{ route('brands.update', $brand->id) }}">
                             @csrf
                             @method('PUT')
