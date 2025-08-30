@@ -28,7 +28,7 @@
 
                     <div class="signin-form">
                         <h2 class="form-title">Log In</h2>
-                          <x-auth-validation-errors class="mb-4 text-red-600" :errors="$errors" />
+                        <x-auth-validation-errors class="mb-4 text-red-600" :errors="$errors" />
                         <form method="POST" action="{{ route('login') }}" class="register-form" id="login-form">
                             @csrf
                             <div class="form-group">
@@ -43,7 +43,13 @@
                             <div class="form-group form-button">
                                 <input type="submit" name="signin" id="signin" class="form-submit" value="Log in" />
                             </div>
-   <a href="{{ route('password.request') }}" class="forgot-password-link">Forgot Password?</a><br>
+                            <div class="form-group">
+                                <input type="checkbox" name="remember" id="remember" class="agree-term" />
+                                <label for="remember" class="label-agree-term">
+                                    <span><span></span></span>Remember Me
+                                </label>
+                            </div>
+                            <a href="{{ route('password.request') }}" class="forgot-password-link">Forgot Password?</a><br>
                             <a href="{{ route('register') }}" class="signup-image-link">Create an account</a>
                         </form>
                     </div>

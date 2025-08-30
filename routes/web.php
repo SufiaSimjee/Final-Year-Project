@@ -19,8 +19,8 @@ use Illuminate\Http\Request;
 */
 
 Route::get('/', function () {
-    return view('auth.login');
-});
+    return view('welcome'); 
+})->middleware('auth');
 
 //product
 Route::get('/add-product', function () {

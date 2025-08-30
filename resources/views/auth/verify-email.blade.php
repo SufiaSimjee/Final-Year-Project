@@ -1,55 +1,54 @@
-<x-guest-layout>
-    <x-auth-card>
-        <x-slot name="logo">
-            <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-            </a>
-        </x-slot>
+<!DOCTYPE html>
+<html lang="en">
 
-        <div class="mb-4 text-sm text-gray-600">
-            {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-        </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaw Min Mobile - Verify Email</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('frontend') }}/css/style.css">
+</head>
 
-        @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
-        @endif
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-sm w-100" style="max-width: 450px;">
+        <div class="card-body text-center p-4">
+            <h2 class="card-title mb-3">Verify Your Email</h2>
 
-        <div class="mt-4 flex items-center justify-between">
-            <form method="POST" action="{{ route('verification.send') }}">
+            <p class="text-muted mb-4">
+                Thanks for signing up! Please verify your email by clicking the link we sent.
+                Didn't receive it? You can resend below.
+            </p>
+
+            {{-- Success message --}}
+            @if (session('status') == 'verification-link-sent')
+            <div class="alert alert-primary small">
+                A new verification link has been sent to your email.
+            </div>
+            @endif
+
+            {{-- Error messages --}}
+            @if ($errors->any())
+            <div class="alert alert-danger small">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
+
+            {{-- Resend Verification Email --}}
+            <form method="POST" action="{{ route('verification.send') }}" class="mb-3">
                 @csrf
-
-                <div>
-                    <x-button>
-                        {{ __('Resend Verification Email') }}
-                    </x-button>
-                </div>
-            </form>
-
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-
-                <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900">
-                    {{ __('Log out') }}
+                <button type="submit" class="form-submit w-100" style="border: none; margin-top: 0px;">
+                    Resend Verification Email
                 </button>
             </form>
         </div>
-        @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-        @endif
+    </div>
 
-        @if (session('status') == 'verification-link-sent')
-        <div class="alert alert-success">
-            A new verification link has been sent to your email.
-        </div>
-        @endif
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 
-    </x-auth-card>
-</x-guest-layout>
+</html>

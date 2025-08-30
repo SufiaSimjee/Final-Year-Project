@@ -26,14 +26,34 @@ class AuthenticatedSessionController extends Controller
      * @param  \App\Http\Requests\Auth\LoginRequest  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function store(LoginRequest $request)
-    {
-        $request->authenticate();
+public function store(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
+
+    $remember = $request->has('remember');
+
+    if (Auth::attempt($request->only('email', 'password'), $remember)) {
+        $user = Auth::user();
+
+        // Check if email is verified
+        if (is_null($user->email_verified_at)) {
+            Auth::logout();
+            return back()->withErrors([
+                'email' => 'You need to verify your email before logging in.'
+            ]);
+        }
 
         $request->session()->regenerate();
-
         return redirect()->intended(RouteServiceProvider::HOME);
     }
+
+    return back()->withErrors([
+        'email' => 'The provided credentials do not match our records.',
+    ]);
+}
 
     /**
      * Destroy an authenticated session.
