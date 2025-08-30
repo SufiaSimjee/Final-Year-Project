@@ -5,6 +5,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Http\Request;
 
 /*
@@ -19,56 +20,60 @@ use Illuminate\Http\Request;
 */
 
 Route::get('/', function () {
-    return view('welcome'); 
+    return view('welcome');
 })->middleware('auth');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
 //product
 Route::get('/add-product', function () {
     return view('Admin.add_product');
 })->middleware(['auth'])->name('add.product');
 
-Route::post('/insert-product',[ProductController::class,'store'])->middleware(['auth']);
+Route::post('/insert-product', [ProductController::class, 'store'])->middleware(['auth']);
 
-Route::get('/all-product',[ProductController::class,'allProduct'])->middleware(['auth'])->name('all.product');
+Route::get('/all-product', [ProductController::class, 'allProduct'])->middleware(['auth'])->name('all.product');
 
-Route::get('/available-products',[ProductController::class,'availableProducts'])->middleware(['auth'])->name('available.products');
+Route::get('/available-products', [ProductController::class, 'availableProducts'])->middleware(['auth'])->name('available.products');
 
-Route::get('/purchase-products/{id}', [ProductController::class,'purchaseData'])->middleware(['auth']);
+Route::get('/purchase-products/{id}', [ProductController::class, 'purchaseData'])->middleware(['auth']);
 
-Route::post('/insert-purchase-products',[ProductController::class,'storePurchase'])->middleware(['auth']);
+Route::post('/insert-purchase-products', [ProductController::class, 'storePurchase'])->middleware(['auth']);
 
 
 //invoice
-Route::get('/add-invoice/{id}', [InvoiceController::class,'formData'])->middleware(['auth']);
+Route::get('/add-invoice/{id}', [InvoiceController::class, 'formData'])->middleware(['auth']);
 
-Route::get('/new-invoice', [InvoiceController::class,'newformData'])->middleware(['auth'])->name('new.invoice');
+Route::get('/new-invoice', [InvoiceController::class, 'newformData'])->middleware(['auth'])->name('new.invoice');
 
-Route::post('/insert-invoice',[InvoiceController::class,'store'])->middleware(['auth']);
+Route::post('/insert-invoice', [InvoiceController::class, 'store'])->middleware(['auth']);
 
 Route::get('/invoice-details', function () {
     return view('Admin.invoice_details');
 })->middleware(['auth'])->name('invoice.details');
 
-Route::get('/all-invoice', [InvoiceController::class,'allInvoices'])->middleware(['auth'])->name('all.invoices');
+Route::get('/all-invoice', [InvoiceController::class, 'allInvoices'])->middleware(['auth'])->name('all.invoices');
 
-Route::get('/sold-products',[InvoiceController::class,'soldProducts'])->middleware(['auth'])->name('sold.products');
+Route::get('/sold-products', [InvoiceController::class, 'soldProducts'])->middleware(['auth'])->name('sold.products');
 // Route::get('/delete', [InvoiceController::class,'delete']);
 
 
 //order
-Route::get('/add-order/{name}', [ProductController::class,'formData'])->middleware(['auth'])->name('add.order');
+Route::get('/add-order/{name}', [ProductController::class, 'formData'])->middleware(['auth'])->name('add.order');
 
-Route::post('/insert-order',[OrderController::class,'store'])->middleware(['auth']);
+Route::post('/insert-order', [OrderController::class, 'store'])->middleware(['auth']);
 
-Route::get('/all-orders',[OrderController::class,'ordersData'])->middleware(['auth'])->name('all.orders');
+Route::get('/all-orders', [OrderController::class, 'ordersData'])->middleware(['auth'])->name('all.orders');
 
-Route::get('/pending-orders',[OrderController::class,'pendingOrders'])->middleware(['auth'])->name('pending.orders');
+Route::get('/pending-orders', [OrderController::class, 'pendingOrders'])->middleware(['auth'])->name('pending.orders');
 
-Route::get('/delivered-orders',[OrderController::class,'deliveredOrders'])->middleware(['auth'])->name('delivered.orders');
+Route::get('/delivered-orders', [OrderController::class, 'deliveredOrders'])->middleware(['auth'])->name('delivered.orders');
 
-Route::get('/new-order', [OrderController::class,'newformData'])->middleware(['auth'])->name('new.order');
+Route::get('/new-order', [OrderController::class, 'newformData'])->middleware(['auth'])->name('new.order');
 
-Route::post('/insert-new-order',[OrderController::class,'newStore'])->middleware(['auth']);
+Route::post('/insert-new-order', [OrderController::class, 'newStore'])->middleware(['auth']);
 
 
 //customer
@@ -76,13 +81,45 @@ Route::get('/add-customer', function () {
     return view('Admin.add_customer');
 })->middleware(['auth'])->name('add.customer');
 
-Route::post('/insert-customer',[CustomerController::class,'store'])->middleware(['auth']);
+Route::post('/insert-customer', [CustomerController::class, 'store'])->middleware(['auth']);
 
-Route::get('/all-customers',[CustomerController::class,'customersData'])->middleware(['auth'])->name('all.customers');
+Route::get('/all-customers', [CustomerController::class, 'customersData'])->middleware(['auth'])->name('all.customers');
 
+//supplier
+// Show all suppliers
+Route::get('/all-suppliers', [SupplierController::class, 'index'])
+    ->name('suppliers.index')
+    ->middleware('auth');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth'])->name('dashboard');
+// Show add supplier form
+Route::get('/add-supplier', [SupplierController::class, 'create'])
+    ->name('add.supplier')
+    ->middleware('auth');
 
-require __DIR__.'/auth.php';
+// Store supplier
+Route::post('/insert-supplier', [SupplierController::class, 'store'])
+    ->name('insert.supplier')
+    ->middleware('auth');
+
+// Optional: view all suppliers
+Route::get('/all-suppliers', [SupplierController::class, 'index'])
+    ->name('all.suppliers')
+    ->middleware('auth');
+
+// Edit supplier
+// Edit supplier form
+Route::get('/suppliers/{id}/edit', [SupplierController::class, 'edit'])
+->name('suppliers.edit')
+->middleware('auth');
+
+// Update supplier
+Route::put('/suppliers/{id}', [SupplierController::class, 'update'])
+->name('suppliers.update')
+->middleware('auth');
+
+// Delete supplier
+Route::get('/delete-supplier/{id}', [SupplierController::class, 'destroy'])
+    ->name('suppliers.destroy')
+    ->middleware('auth');
+
+require __DIR__ . '/auth.php';
