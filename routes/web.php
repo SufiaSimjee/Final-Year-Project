@@ -6,6 +6,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
 
 /*
@@ -140,6 +141,38 @@ Route::put('/suppliers/{id}', [SupplierController::class, 'update'])
 // Delete supplier
 Route::get('/delete-supplier/{id}', [SupplierController::class, 'destroy'])
     ->name('suppliers.destroy')
+    ->middleware('auth');
+
+// category
+// Show all categories
+Route::get('/all-categories', [CategoryController::class, 'index'])
+    ->name('all.categories')
+    ->middleware('auth');
+
+// Show add category form
+Route::get('/add-category', [CategoryController::class, 'create'])
+    ->name('add.category')
+    ->middleware('auth');
+
+// Store category
+Route::post('/insert-category', [CategoryController::class, 'store'])
+    ->name('insert.category')
+    ->middleware('auth');
+
+// Edit category
+// Edit category form
+Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])
+    ->name('categories.edit')
+    ->middleware('auth');
+
+// Update category
+Route::put('/categories/{id}', [CategoryController::class, 'update'])
+    ->name('categories.update')
+    ->middleware('auth');
+
+// Delete category
+Route::delete('/delete-category/{id}', [CategoryController::class, 'destroy'])
+    ->name('categories.destroy')
     ->middleware('auth');
 
 require __DIR__ . '/auth.php';
