@@ -7,6 +7,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\BrandController;
 use Illuminate\Http\Request;
 
 /*
@@ -174,5 +175,26 @@ Route::put('/categories/{id}', [CategoryController::class, 'update'])
 Route::delete('/delete-category/{id}', [CategoryController::class, 'destroy'])
     ->name('categories.destroy')
     ->middleware('auth');
+
+// Brand
+Route::middleware(['auth'])->group(function () {
+    // Show all brands
+    Route::get('/all-brands', [BrandController::class, 'index'])->name('all.brands');
+
+    // Show add brand form
+    Route::get('/add-brand', [BrandController::class, 'create'])->name('add.brand');
+
+    // Store brand
+    Route::post('/insert-brand', [BrandController::class, 'store'])->name('insert.brand');
+
+    // Edit brand
+    Route::get('/brands/{id}/edit', [BrandController::class, 'edit'])->name('brands.edit');
+
+    // Update brand
+    Route::put('/brands/{id}', [BrandController::class, 'update'])->name('brands.update');
+
+    // Delete brand
+    Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
+});
 
 require __DIR__ . '/auth.php';

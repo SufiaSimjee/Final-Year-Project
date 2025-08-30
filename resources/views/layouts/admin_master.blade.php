@@ -71,18 +71,31 @@ Products
                             </nav>
                         </div>
 
-                            <!-- Categories Section -->
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCategory" aria-expanded="false" aria-controls="collapseCategory">
-                    <div class="sb-nav-link-icon"><i class="fas fa-tags"></i></div>
-                    Categories
-                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                </a>
-                <div class="collapse" id="collapseCategory" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                    <nav class="sb-sidenav-menu-nested nav">
-                        <a class="nav-link" href="{{ route('add.category') }}">New Category</a>
-                        <a class="nav-link" href="{{ route('all.categories') }}">Categories List</a>
-                    </nav>
-                </div>
+                        <!-- Categories Section -->
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCategory" aria-expanded="false" aria-controls="collapseCategory">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tags"></i></div>
+                            Categories
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseCategory" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.category') }}">New Category</a>
+                                <a class="nav-link" href="{{ route('all.categories') }}">Categories List</a>
+                            </nav>
+                        </div>
+
+                        <!-- Brands Section -->
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBrand" aria-expanded="false" aria-controls="collapseBrand">
+                            <div class="sb-nav-link-icon"><i class="fas fa-cogs"></i></div>
+                            Brands
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseBrand" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.brand') }}">New Brand</a>
+                                <a class="nav-link" href="{{ route('all.brands') }}">Brands List</a>
+                            </nav>
+                        </div>
 
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts" aria-expanded="false" aria-controls="collapseProducts">
                             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
