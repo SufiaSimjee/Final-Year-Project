@@ -1,36 +1,55 @@
 <x-guest-layout>
-    <x-auth-card>
-        <x-slot name="logo">
-            <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-            </a>
-        </x-slot>
+    <div class="main">
+        <section class="sign-in">
+            <div class="container">
+                <div class="signin-content">
+                    <div class="signin-form" style="width: 100%; max-width: 450px; margin: auto;">
+                        <h2 class="form-title text-center mb-4">Forgot Password</h2>
 
-        <div class="mb-4 text-sm text-gray-600">
-            {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-        </div>
+                        <p class="text-muted text-center mb-4">
+                            Forgot your password? No problem.
+                             Just enter your email and we will send a password reset link.
+                        </p>
 
-        <!-- Session Status -->
-        <x-auth-session-status class="mb-4" :status="session('status')" />
+                        <!-- Session Status -->
+                        @if (session('status'))
+                        <div class="alert alert-primary small mb-3">
+                            {{ session('status') }}
+                        </div>
+                        @endif
 
-        <!-- Validation Errors -->
-        <x-auth-validation-errors class="mb-4" :errors="$errors" />
+                        <!-- Validation Errors -->
+                        @if ($errors->any())
+                        <div class="alert alert-danger small mb-3">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
 
-        <form method="POST" action="{{ route('password.email') }}">
-            @csrf
+                        <form method="POST" action="{{ route('password.email') }}">
+                            @csrf
 
-            <!-- Email Address -->
-            <div>
-                <x-label for="email" :value="__('Email')" />
+                            <!-- Email Address -->
+                            <div class="form-group mb-3">
+                                <label for="email"><i class="zmdi zmdi-email"></i></label>
+                                <input id="email" type="email" name="email" placeholder="Email" required class="form-input" value="{{ old('email') }}">
+                            </div>
 
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
+                            <!-- Submit Button -->
+                            <div class="form-group form-button">
+                                <input type="submit" class="form-submit w-100" value="Send Password Reset Link">
+                            </div>
+
+                            <p class="text-center mt-3">
+                                <a href="{{ route('login') }}" class="signup-image-link">Back to Login</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
             </div>
-
-            <div class="flex items-center justify-end mt-4">
-                <x-button>
-                    {{ __('Email Password Reset Link') }}
-                </x-button>
-            </div>
-        </form>
-    </x-auth-card>
+        </section>
+    </div>
 </x-guest-layout>
