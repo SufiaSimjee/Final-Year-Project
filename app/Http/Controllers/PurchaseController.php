@@ -73,4 +73,14 @@ class PurchaseController extends Controller
 
     return redirect()->back()->with('success', 'Status updated successfully!');
 }
+
+public function pendingPurchases()
+{
+    $pendingOrders = PurchaseOrder::with('product', 'supplier')
+        ->where('status', 'pending')   // Only pending orders
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+    return view('admin.pending_purchases', compact('pendingOrders'));
+}
 }

@@ -59,6 +59,8 @@
                                 </div>
                             </div>
                             <!-- End Modal -->
+
+                                 <a href="{{ route('sales.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-primary">Add Order</a>
                         </td>
                     </tr>
                     @endforeach

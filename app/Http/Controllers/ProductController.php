@@ -83,59 +83,6 @@ class ProductController extends Controller
         return view('admin.edit_product', compact('product', 'categories', 'brands'));
     }
 
-    // Update the product
-    // public function update(Request $request, $id)
-    // {
-    //     $product = Product::findOrFail($id);
-
-    //     $request->validate([
-    //         'product_code' => 'required|max:255|unique:products,product_code,' . $product->id,
-    //         'name' => 'required|max:255',
-    //         'category_id' => 'required|exists:categories,id',
-    //         'brand_id' => 'required|exists:brands,id',
-    //         'description' => 'nullable|string',
-    //         'specifications' => 'nullable|string',
-    //         'color' => 'nullable|string',
-    //         'stock_quantity' => 'required|integer',
-    //         'sale_price' => 'required|numeric',
-    //         'warranty_period' => 'nullable|integer',
-    //         'low_stock_threshold' => 'required|integer',
-    //         'image' => 'nullable|image',
-    //     ]);
-
-    //     try {
-    //         // Handle new image upload
-    //         if ($request->hasFile('image')) {
-    //             // Delete old image if exists
-    //             if ($product->image && Storage::disk('public')->exists($product->image)) {
-    //                 Storage::disk('public')->delete($product->image);
-    //             }
-    //             $imagePath = $request->file('image')->store('products_image', 'public');
-    //         } else {
-    //             $imagePath = $product->image; // keep old image if no new image uploaded
-    //         }
-
-    //         // Update product
-    //         $product->update([
-    //             'product_code' => $request->input('product_code'),
-    //             'name' => $request->input('name'),
-    //             'description' => $request->input('description'),
-    //             'specifications' => $request->input('specifications'),
-    //             'color' => $request->input('color'),
-    //             'stock_quantity' => $request->input('stock_quantity'),
-    //             'sale_price' => $request->input('sale_price'),
-    //             'warranty_period' => $request->input('warranty_period'),
-    //             'low_stock_threshold' => $request->input('low_stock_threshold'),
-    //             'image' => $imagePath,
-    //             'category_id' => $request->input('category_id'),
-    //             'brand_id' => $request->input('brand_id'),
-    //         ]);
-
-    //         return redirect()->route('all.product')->with('success', 'Product updated successfully!');
-    //     } catch (\Exception $e) {
-    //         return redirect()->back()->with('error', 'Failed to update product. Please try again.')->withInput();
-    //     }
-    // }
 
     public function update(Request $request, $id)
 {

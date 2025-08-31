@@ -106,11 +106,11 @@ Products
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('add.product') }}">New Product</a>
                                 <a class="nav-link" href="{{ route('all.product') }}">Stock Report</a>
-                                <a class="nav-link" href="{{ route('available.products') }}">Available Products</a>
+                                <!-- <a class="nav-link" href="{{ route('available.products') }}">Available Products</a> -->
                             </nav>
                         </div>
 
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOrders" aria-expanded="false" aria-controls="collapseOrders">
+                        <!-- <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOrders" aria-expanded="false" aria-controls="collapseOrders">
                             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
                             Orders
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
@@ -146,7 +146,7 @@ Products
                                 <a class="nav-link" href="{{ route('new.invoice') }}">New Invoice</a>
                                 <a class="nav-link" href="{{ route('all.invoices') }}">Invoices List</a>
                             </nav>
-                        </div>
+                        </div> -->
 
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAuthentication" aria-expanded="false" aria-controls="collapseAuthentication">
                             <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
@@ -200,6 +200,8 @@ Products
     <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.colVis.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ @stack('scripts')
     @yield('script')
 </body>
 
