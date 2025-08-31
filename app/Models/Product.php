@@ -34,4 +34,10 @@ class Product extends Model
     {
         return $this->belongsTo(Brand::class);
     }
+
+    public function purchases()
+    {
+    return $this->hasMany(PurchaseOrder::class);
+    }
+
 }

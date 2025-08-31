@@ -25,7 +25,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/edit-product/{id}', [ProductController::class, 'edit'])->name('edit.product');
     Route::put('/update-product/{id}', [ProductController::class, 'update'])->name('update.product');
     Route::delete('/delete-product/{id}', [ProductController::class, 'destroy'])->name('delete.product');
-    
+    Route::get('/purchase-product/{id}', [ProductController::class, 'purchaseForm'])->name('purchase.product');
+    Route::post('/purchase-product/{id}', [ProductController::class, 'storePurchase'])->name('purchase.store');
+    Route::post('/purchase-order/{id}/update-status', [ProductController::class, 'updatePurchaseStatus'])->name('purchase.updateStatus');
+ 
     // ==================== INVOICES ====================
     Route::get('/add-invoice/{id}', [InvoiceController::class, 'formData']);
     Route::get('/new-invoice', [InvoiceController::class, 'newformData'])->name('new.invoice');

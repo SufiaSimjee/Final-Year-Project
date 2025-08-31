@@ -13,6 +13,7 @@
                         <th>Product Code</th>
                         <th>Product Name</th>
                         <th>Description</th>
+                        <th>Quantity</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -22,6 +23,7 @@
                         <td>{{ $product->product_code }}</td>
                         <td>{{ $product->name }}</td>
                         <td>{{ $product->description }}</td>
+                        <td>{{ $product->stock_quantity }}</td>
                         <td>
                             <!-- Edit Button -->
                             <a href="{{ route('edit.product', $product->id) }}" class="btn btn-sm btn-warning">Edit</a>
@@ -61,7 +63,7 @@
 
 
                             <!-- Purchase Button -->
-                            <a href="" class="btn btn-sm btn-primary">Purchase</a>
+                            <a href="{{ route('purchase.product', $product->id) }}" class="btn btn-sm btn-primary">Purchase</a>
                         </td>
                     </tr>
                     @endforeach
@@ -78,7 +80,7 @@
     $('#dataTable').DataTable({
         columnDefs: [{
             bSortable: false,
-            targets: [3] // Disable sorting on the Action column
+            targets: [4] 
         }],
         dom: 'lBfrtip',
         buttons: [{
@@ -87,7 +89,7 @@
                     modifier: {
                         page: 'current'
                     },
-                    columns: [0, 1],
+                    columns: [0, 1 , 2,3],
                     stripHtml: true
                 }
             },
@@ -97,7 +99,7 @@
                     modifier: {
                         page: 'current'
                     },
-                    columns: [0, 1],
+                    columns: [0, 1,2,3],
                     stripHtml: true
                 }
             },
@@ -107,7 +109,7 @@
                     modifier: {
                         page: 'current'
                     },
-                    columns: [0, 1],
+                    columns: [0, 1,2,3],
                     stripHtml: true
                 }
             },
