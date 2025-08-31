@@ -8,4 +8,30 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'product_code',
+        'name',
+        'description',
+        'specifications',
+        'color',
+        'stock_quantity',
+        'sale_price',
+        'warranty_period',
+        'low_stock_threshold',
+        'image',
+        'category_id',  
+        'brand_id',     
+    ];
+
+    // Relationships
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function brand()
+    {
+        return $this->belongsTo(Brand::class);
+    }
 }
