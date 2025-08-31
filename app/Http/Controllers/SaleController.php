@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Mail\LowStockNotification;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
+use PDF;
 
 class SaleController extends Controller
 {
@@ -146,6 +147,17 @@ public function pendingSales()
         ->get();
 
     return view('admin.pending_sales', compact('pendingSales'));
+}
+
+public function generateInvoicePdf($id)
+{
+    $sale = Sale::with(['customer', 'saleDetails.product'])->findOrFail($id);
+
+    $pdf = PDF::loadView('admin.invoice_pdf', compact('sale'))
+              ->setPaper('a4', 'portrait');
+
+    // Download the PDF with a filename
+    return $pdf->download('Invoice_'.$sale->id.'.pdf');
 }
 
 }

@@ -95,6 +95,9 @@
                                 </tbody>
                             </table>
                         </div>
+                        <a href="{{ route('sales.invoice.pdf', $sale->id) }}" target="_blank" class="btn btn-success">
+                            <i class="fas fa-download"></i> Download Invoice PDF
+                        </a>
                     </div>
                 </div>
             </div>

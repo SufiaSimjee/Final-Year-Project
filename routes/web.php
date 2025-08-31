@@ -12,6 +12,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\DashboardController;
 
+
 // ==================== AUTHENTICATED ROUTES ====================
 Route::middleware(['auth'])->group(function () {
 
@@ -43,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/sales/store', [SaleController::class, 'store'])->name('sales.store');
     Route::get('/sales/{id}', [SaleController::class, 'show'])->name('sales.show');
     Route::put('/sales/{id}/update-status', [SaleController::class, 'updateStatus'])->name('sales.update_status');
+    Route::get('/sales/{id}/invoice-pdf', [SaleController::class, 'generateInvoicePdf'])->name('sales.invoice.pdf');
 
     // -------------------------------- Dashboard pending purchase order -----------------------------------
     // web.php
@@ -50,7 +52,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/dashboard/pending-purchases/update/{id}', [PurchaseController::class, 'updatePurchaseStatus'])->name('dashboard.pending.update');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
+Route::get('/low-stock-products', [DashboardController::class, 'lowStockProducts'])
+    ->name('low-stock-products');
 
     // ==================== INVOICES ====================
     Route::get('/add-invoice/{id}', [InvoiceController::class, 'formData']);
