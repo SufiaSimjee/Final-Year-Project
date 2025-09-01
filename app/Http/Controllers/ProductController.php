@@ -61,6 +61,13 @@ class ProductController extends Controller
                 'brand_id' => $request->input('brand_id'),
             ]);
 
+              // Send low stock email if stock below threshold
+        if ($product->stock_quantity <= $product->low_stock_threshold) {
+            $admins = User::where('role', 'admin')->get();
+            foreach ($admins as $admin) {
+                Mail::to($admin->email)->send(new LowStockNotification($product));
+            }
+        }
             return redirect()->route('all.product')->with('success', 'Product added successfully!');
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->with('error', 'Something went wrong. Please try again.')->withInput();

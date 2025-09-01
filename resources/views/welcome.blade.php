@@ -58,10 +58,10 @@
         </div>
 
         <!-- Footer -->
-        <footer class="absolute bottom-4 text-sm text-gray-500 dark:text-gray-400">
+        <!-- <footer class="absolute bottom-4 text-sm text-gray-500 dark:text-gray-400">
             Laravel v{{ Illuminate\Foundation\Application::VERSION }}
             (PHP v{{ PHP_VERSION }})
-        </footer>
+        </footer> -->
     </div>
 
     <!-- Scripts -->

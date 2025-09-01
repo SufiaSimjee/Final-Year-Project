@@ -106,48 +106,10 @@ Products
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('add.product') }}">New Product</a>
                                 <a class="nav-link" href="{{ route('all.product') }}">Stock Report</a>
-                                <!-- <a class="nav-link" href="{{ route('available.products') }}">Available Products</a> -->
+                                 <a class="nav-link" href="{{ route('dashboard.pending') }}">Pending Purchase Order</a> 
                             </nav>
                         </div>
-
-                        <!-- <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOrders" aria-expanded="false" aria-controls="collapseOrders">
-                            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-                            Orders
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseOrders" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('new.order')}}">New Order</a>
-                            </nav>
-                        </div>
-                        <div class="collapse" id="collapseOrders" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('all.orders')}}">Orders List</a>
-                            </nav>
-                        </div>
-                        <div class="collapse" id="collapseOrders" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('pending.orders')}}">Pending Orders</a>
-                            </nav>
-                        </div>
-                        <div class="collapse" id="collapseOrders" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('delivered.orders')}}">Delivered Orders</a>
-                            </nav>
-                        </div>
-
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInvoice" aria-expanded="false" aria-controls="collapseInvoice">
-                            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-                            Sales
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseInvoice" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('new.invoice') }}">New Invoice</a>
-                                <a class="nav-link" href="{{ route('all.invoices') }}">Invoices List</a>
-                            </nav>
-                        </div> -->
-
+                        <!-- Customers Section -->
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAuthentication" aria-expanded="false" aria-controls="collapseAuthentication">
                             <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
                             Customers
@@ -161,6 +123,7 @@ Products
                         <div class="collapse" id="collapseAuthentication" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('all.customers') }}">Customers List</a>
+                                <a class="nav-link" href="{{ route('sales.pending') }}">Pending Customer Order</a> 
                             </nav>
                         </div>
                     </div>
@@ -175,9 +138,7 @@ Products
                     <div class="d-flex align-items-center justify-content-between small">
                         <div class="text-muted">Copyright &copy; Zaw Min Mobile</div>
                         <div>
-                            <a href="#">Privacy Policy</a>
-                            &middot;
-                            <a href="#">Terms &amp; Conditions</a>
+                            <a href="#">Privacy Policy</a>              
                         </div>
                     </div>
                 </div>

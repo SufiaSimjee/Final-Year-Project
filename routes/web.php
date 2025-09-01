@@ -33,8 +33,7 @@ Route::middleware(['auth'])->group(function () {
     // ==================== PURCHASES ====================
     Route::get('/purchase-product/{id}', [PurchaseController::class, 'purchaseForm'])->name('purchase.product');
     Route::post('/purchase-product/{id}', [PurchaseController::class, 'storePurchase'])->name('purchase.store');
-    Route::post('/purchase-order/{id}/update-status', [PurchaseController::class, 'updatePurchaseStatus'])
-        ->name('purchase.updateStatus');
+    Route::post('/purchase-order/{id}/update-status', [PurchaseController::class, 'updatePurchaseStatus'])->name('purchase.updateStatus');
 
     // -------------------------------- SALES -----------------------------------
 
@@ -46,31 +45,12 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/sales/{id}/update-status', [SaleController::class, 'updateStatus'])->name('sales.update_status');
     Route::get('/sales/{id}/invoice-pdf', [SaleController::class, 'generateInvoicePdf'])->name('sales.invoice.pdf');
 
-    // -------------------------------- Dashboard pending purchase order -----------------------------------
-    // web.php
+    // -------------------------------- Dashboard  -----------------------------------
     Route::get('/dashboard/pending-purchases', [PurchaseController::class, 'pendingPurchases'])->name('dashboard.pending');
     Route::post('/dashboard/pending-purchases/update/{id}', [PurchaseController::class, 'updatePurchaseStatus'])->name('dashboard.pending.update');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-Route::get('/low-stock-products', [DashboardController::class, 'lowStockProducts'])
-    ->name('low-stock-products');
-
-    // ==================== INVOICES ====================
-    Route::get('/add-invoice/{id}', [InvoiceController::class, 'formData']);
-    Route::get('/new-invoice', [InvoiceController::class, 'newformData'])->name('new.invoice');
-    Route::post('/insert-invoice', [InvoiceController::class, 'store']);
-    Route::get('/invoice-details', fn() => view('Admin.invoice_details'))->name('invoice.details');
-    Route::get('/all-invoice', [InvoiceController::class, 'allInvoices'])->name('all.invoices');
-    Route::get('/sold-products', [InvoiceController::class, 'soldProducts'])->name('sold.products');
-
-    // ==================== ORDERS ====================
-    Route::get('/add-order/{name}', [ProductController::class, 'formData'])->name('add.order');
-    Route::post('/insert-order', [OrderController::class, 'store']);
-    Route::get('/all-orders', [OrderController::class, 'ordersData'])->name('all.orders');
-    Route::get('/pending-orders', [OrderController::class, 'pendingOrders'])->name('pending.orders');
-    Route::get('/delivered-orders', [OrderController::class, 'deliveredOrders'])->name('delivered.orders');
-    Route::get('/new-order', [OrderController::class, 'newformData'])->name('new.order');
-    Route::post('/insert-new-order', [OrderController::class, 'newStore']);
+    Route::get('/low-stock-products', [DashboardController::class, 'lowStockProducts'])->name('low-stock-products');
 
     // ==================== CUSTOMERS ====================
     Route::get('/all-customers', [CustomerController::class, 'index'])->name('all.customers');
