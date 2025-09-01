@@ -35,8 +35,7 @@ Products
                     <i class="fas fa-user fa-fw"></i> Profile
                 </a>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
-                    <a class="dropdown-item" href="#">My Profile</a>
-                    <a class="dropdown-item" href="#">Activity Log</a>
+                    <a class="dropdown-item" href="{{ route('profile') }}">My Profile</a>
                     <div class="dropdown-divider"></div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -138,7 +137,7 @@ Products
                     <div class="d-flex align-items-center justify-content-between small">
                         <div class="text-muted">Copyright &copy; Zaw Min Mobile</div>
                         <div>
-                            <a href="#">Privacy Policy</a>              
+                            <a href="{{ route('privacy_policy') }}">Privacy Policy</a>            
                         </div>
                     </div>
                 </div>

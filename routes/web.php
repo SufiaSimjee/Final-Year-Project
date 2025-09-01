@@ -85,4 +85,9 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
 });
 
+//--------------------------------- Privacy policy -------------------------------------
+// Privacy Policy Page
+Route::get('/privacy-policy', [DashboardController::class, 'privacyPolicy'])->name('privacy_policy');
+
+
 require __DIR__ . '/auth.php';

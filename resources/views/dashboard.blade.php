@@ -3,11 +3,8 @@
 @section('content')
 <main>
     <div class="container-fluid mb-3">
-        <h1 class="mt-2 mb-3">Welcome {{ Auth::user()->name }}</h1>
-        <ol class="breadcrumb mb-4">
-            <li class="breadcrumb-item active">Dashboard</li>
-        </ol>
-
+        <h1 class="mt-3 mb-4">Welcome {{ Auth::user()->name }}</h1>
+      
         {{-- Summary Cards --}}
         @include('admin.dashboard.summary_cards_row1')
         @include('admin.dashboard.summary_cards_row2')

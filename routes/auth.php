@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Http\Controllers\ProfileController;
 
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 
@@ -69,3 +70,8 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
+// ------------------- Profile -------------------
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update'); 
+});
