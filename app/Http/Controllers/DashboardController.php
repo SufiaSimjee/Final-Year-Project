@@ -13,7 +13,6 @@ use App\Models\PurchaseOrder;
 use Illuminate\Support\Facades\DB;
 use App\Models\SaleDetail;
 
-
 class DashboardController extends Controller
 {
     /**
@@ -35,25 +34,28 @@ class DashboardController extends Controller
             ->select('id', 'product_code', 'name', 'stock_quantity', 'low_stock_threshold', 'image')
             ->get();
 
-        // Most bought product (by number of purchase orders)
-        $mostBoughtProduct = PurchaseOrder::select('product_id', DB::raw('COUNT(id) as order_count'))
-            ->groupBy('product_id')
-            ->orderByDesc('order_count')
-            ->with('product')
-            ->first();
+       // Most bought product (by total quantity purchased)
+$mostBoughtProduct = PurchaseOrder::select(
+        'product_id',
+        DB::raw('SUM(quantity) as total_purchased')
+    )
+    ->groupBy('product_id')
+    ->orderByDesc('total_purchased')
+    ->with('product')
+    ->first();
 
-        // Least bought product (including products with zero orders)
-        $leastBoughtProduct = Product::leftJoin('purchase_orders', 'products.id', '=', 'purchase_orders.product_id')
-            ->select(
-                'products.id',
-                'products.name',
-                'products.product_code',
-                'products.image',
-                DB::raw('COUNT(purchase_orders.id) as order_count')
-            )
-            ->groupBy('products.id', 'products.name', 'products.product_code', 'products.image')
-            ->orderBy('order_count', 'asc')
-            ->first();
+// Least bought product (including products with zero purchases)
+$leastBoughtProduct = Product::leftJoin('purchase_orders', 'products.id', '=', 'purchase_orders.product_id')
+    ->select(
+        'products.id',
+        'products.name',
+        'products.product_code',
+        'products.image',
+        DB::raw('COALESCE(SUM(purchase_orders.quantity), 0) as total_purchased')
+    )
+    ->groupBy('products.id', 'products.name', 'products.product_code', 'products.image')
+    ->orderBy('total_purchased', 'asc')
+    ->first();
 
         // Most sold product (based on total quantity in sale_details)
         $mostSoldProduct = DB::table('sale_details')

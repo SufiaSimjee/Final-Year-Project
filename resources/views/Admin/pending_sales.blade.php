@@ -40,7 +40,7 @@
                                             <select name="order_status" class="form-control" onchange="this.form.submit()">
                                                 <option value="pending" {{ $sale->order_status == 'pending' ? 'selected' : '' }}>Pending</option>
                                                 <option value="completed" {{ $sale->order_status == 'completed' ? 'selected' : '' }}>Completed</option>
-                                                <option value="cancelled" {{ $sale->order_status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                                                <!-- <option value="cancelled" {{ $sale->order_status == 'cancelled' ? 'selected' : '' }}>Cancelled</option> -->
                                             </select>
                                         </form>
                                     </td>
