@@ -86,8 +86,10 @@ Route::middleware(['auth'])->group(function () {
 });
 
 //--------------------------------- Privacy policy -------------------------------------
-// Privacy Policy Page
 Route::get('/privacy-policy', [DashboardController::class, 'privacyPolicy'])->name('privacy_policy');
 
+// Chart data endpoints
+Route::get('/dashboard/monthly-revenue', [DashboardController::class, 'getMonthlyRevenue']);
+Route::get('/dashboard/monthly-spend', [DashboardController::class, 'getMonthlySpend']);
 
 require __DIR__ . '/auth.php';

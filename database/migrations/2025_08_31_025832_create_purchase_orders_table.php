@@ -13,7 +13,7 @@ class CreatePurchaseOrdersTable extends Migration
      */
     public function up()
     {
-               Schema::create('purchase_orders', function (Blueprint $table) {
+            Schema::create('purchase_orders', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('supplier_id');

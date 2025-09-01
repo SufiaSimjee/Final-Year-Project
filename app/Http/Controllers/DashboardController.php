@@ -34,28 +34,28 @@ class DashboardController extends Controller
             ->select('id', 'product_code', 'name', 'stock_quantity', 'low_stock_threshold', 'image')
             ->get();
 
-       // Most bought product (by total quantity purchased)
-$mostBoughtProduct = PurchaseOrder::select(
-        'product_id',
-        DB::raw('SUM(quantity) as total_purchased')
-    )
-    ->groupBy('product_id')
-    ->orderByDesc('total_purchased')
-    ->with('product')
-    ->first();
+        // Most bought product (by total quantity purchased)
+        $mostBoughtProduct = PurchaseOrder::select(
+            'product_id',
+            DB::raw('SUM(quantity) as total_purchased')
+        )
+            ->groupBy('product_id')
+            ->orderByDesc('total_purchased')
+            ->with('product')
+            ->first();
 
-// Least bought product (including products with zero purchases)
-$leastBoughtProduct = Product::leftJoin('purchase_orders', 'products.id', '=', 'purchase_orders.product_id')
-    ->select(
-        'products.id',
-        'products.name',
-        'products.product_code',
-        'products.image',
-        DB::raw('COALESCE(SUM(purchase_orders.quantity), 0) as total_purchased')
-    )
-    ->groupBy('products.id', 'products.name', 'products.product_code', 'products.image')
-    ->orderBy('total_purchased', 'asc')
-    ->first();
+        // Least bought product (including products with zero purchases)
+        $leastBoughtProduct = Product::leftJoin('purchase_orders', 'products.id', '=', 'purchase_orders.product_id')
+            ->select(
+                'products.id',
+                'products.name',
+                'products.product_code',
+                'products.image',
+                DB::raw('COALESCE(SUM(purchase_orders.quantity), 0) as total_purchased')
+            )
+            ->groupBy('products.id', 'products.name', 'products.product_code', 'products.image')
+            ->orderBy('total_purchased', 'asc')
+            ->first();
 
         // Most sold product (based on total quantity in sale_details)
         $mostSoldProduct = DB::table('sale_details')
@@ -89,6 +89,7 @@ $leastBoughtProduct = Product::leftJoin('purchase_orders', 'products.id', '=', '
             'leastSoldProduct'
         ));
     }
+
     /**
      * Show products with stock below their low stock threshold
      * (for a separate page if needed)
@@ -106,6 +107,46 @@ $leastBoughtProduct = Product::leftJoin('purchase_orders', 'products.id', '=', '
 
     public function privacyPolicy()
     {
-        return view('privacy_policy'); 
+        return view('privacy_policy');
     }
+
+    public function getMonthlyRevenue()
+{
+    $monthlyRevenue = DB::table('sales')
+        ->select(
+            DB::raw('MONTH(created_at) as month'),
+            DB::raw('SUM(total_price) as total_revenue')
+        )
+        ->where('order_status', 'completed')
+        ->whereYear('created_at', now()->year)
+        ->groupBy(DB::raw('MONTH(created_at)'))
+        ->pluck('total_revenue', 'month');
+
+    $fullRevenue = [];
+    for ($i = 1; $i <= 12; $i++) {
+        $fullRevenue[$i] = $monthlyRevenue->get($i, 0);
+    }
+
+    return response()->json($fullRevenue);
+}
+
+public function getMonthlySpend()
+{
+    $monthlySpend = DB::table('purchase_orders')
+        ->select(
+            DB::raw('MONTH(created_at) as month'),
+            DB::raw('SUM(total_price) as total_spent')
+        )
+        ->where('status', 'received')
+        ->whereYear('created_at', now()->year)
+        ->groupBy(DB::raw('MONTH(created_at)'))
+        ->pluck('total_spent', 'month');
+
+    $fullSpend = [];
+    for ($i = 1; $i <= 12; $i++) {
+        $fullSpend[$i] = $monthlySpend->get($i, 0);
+    }
+
+    return response()->json($fullSpend);
+}
 }
