@@ -26,21 +26,19 @@ class CategoryController extends Controller
             return redirect()->back()->with('error', 'Something went wrong. Please try again.')->withInput();
         }
     }
-    // Optional: Show all categories
+ 
     public function index()
     {
         $categories = Category::all();
         return view('admin.all_categories', compact('categories'));
     }
 
-    // Show edit category form
     public function edit($id)
     {
         $category = Category::findOrFail($id);
         return view('admin.edit_category', compact('category'));
     }
 
-    // Update category data
     public function update(Request $request, $id)
     {
         $category = Category::findOrFail($id);
@@ -58,7 +56,6 @@ class CategoryController extends Controller
         }
     }
 
-    // Delete category
     public function destroy($id)
     {
         $category = Category::findOrFail($id);

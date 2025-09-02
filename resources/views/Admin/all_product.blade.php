@@ -62,8 +62,7 @@
                             <!-- End Modal -->
 
 
-                            <!-- Purchase Button -->
-                            <a href="{{ route('purchase.product', $product->id) }}" class="btn btn-sm btn-primary">Purchase</a>
+                          
                         </td>
                     </tr>
                     @endforeach

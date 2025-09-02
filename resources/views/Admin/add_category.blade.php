@@ -12,24 +12,24 @@
                     </div>
                     <div class="card-body">
                         <x-alert-errors />
-                      <form method="POST" action="{{ route('insert.category') }}">
+                        <form method="POST" action="{{ route('insert.category') }}">
                             @csrf
-                            <div class="form-row">
+                            <div>
                                 <!-- Category Name Field -->
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="inputCategoryName">Category Name</label>
-                                        <input class="form-control py-4" name="name" type="text" placeholder="Enter category name" required />
-                                    </div>
+
+                                <div class="form-group">
+                                    <label class="small mb-1" for="inputCategoryName">Category Name</label>
+                                    <input class="form-control py-4" name="name" type="text" placeholder="Enter category name" required />
                                 </div>
 
+
                                 <!-- Category Description Field -->
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="inputCategoryDescription">Description</label>
-                                        <input class="form-control py-4" name="description" type="text" placeholder="Enter category description" />
-                                    </div>
+
+                                <div class="form-group">
+                                    <label class="small mb-1" for="inputCategoryDescription">Description</label>
+                                    <textarea class="form-control py-4" name="description" placeholder="Enter description" rows="3"></textarea>
                                 </div>
+
                             </div>
 
                             <!-- Submit Button -->

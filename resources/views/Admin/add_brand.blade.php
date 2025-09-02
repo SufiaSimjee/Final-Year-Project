@@ -13,19 +13,19 @@
                         <x-alert-errors />
                         <form method="POST" action="{{ route('insert.brand') }}">
                             @csrf
-                            <div class="form-row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="name">Brand Name</label>
-                                        <input class="form-control py-4" name="name" type="text" placeholder="Enter brand name" required />
-                                    </div>
+                            <div>
+
+                                <div class="form-group">
+                                    <label for="name">Brand Name</label>
+                                    <input class="form-control py-4" name="name" type="text" placeholder="Enter brand name" required />
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="description">Description</label>
-                                        <textarea class="form-control py-4" name="description" placeholder="Enter description" rows="3"></textarea>
-                                    </div>
+
+
+                                <div class="form-group">
+                                    <label for="description">Description</label>
+                                    <textarea class="form-control py-4" name="description" placeholder="Enter description" rows="3"></textarea>
                                 </div>
+
                             </div>
                             <button class="btn btn-primary btn-block" type="submit">Add Brand</button>
                         </form>

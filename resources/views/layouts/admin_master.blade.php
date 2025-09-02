@@ -67,6 +67,38 @@ Products
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('add.supplier') }}">New Supplier</a>
                                 <a class="nav-link" href="{{ route('all.suppliers') }}">Suppliers List</a>
+                                <a class="nav-link" href="{{ route('purchase-orders.pending') }}">Pending Purchase Order</a>
+                            </nav>
+                        </div>
+
+                        <!-- Customers Section -->
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAuthentication" aria-expanded="false" aria-controls="collapseAuthentication">
+                            <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                            Customers
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseAuthentication" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.customer') }}">New Customer</a>
+                            </nav>
+                        </div>
+                        <div class="collapse" id="collapseAuthentication" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('all.customers') }}">Customers List</a>
+                                <a class="nav-link" href="{{ route('sales.pending') }}">Pending Customer Order</a>
+                            </nav>
+                        </div>
+
+                        <!-- Product -->
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts" aria-expanded="false" aria-controls="collapseProducts">
+                            <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
+                            Products
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseProducts" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.product') }}">New Product</a>
+                                <a class="nav-link" href="{{ route('all.product') }}">Stock Report</a>
                             </nav>
                         </div>
 
@@ -96,35 +128,6 @@ Products
                             </nav>
                         </div>
 
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts" aria-expanded="false" aria-controls="collapseProducts">
-                            <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
-                            Products
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseProducts" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('add.product') }}">New Product</a>
-                                <a class="nav-link" href="{{ route('all.product') }}">Stock Report</a>
-                                 <a class="nav-link" href="{{ route('dashboard.pending') }}">Pending Purchase Order</a> 
-                            </nav>
-                        </div>
-                        <!-- Customers Section -->
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAuthentication" aria-expanded="false" aria-controls="collapseAuthentication">
-                            <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
-                            Customers
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseAuthentication" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('add.customer') }}">New Customer</a>
-                            </nav>
-                        </div>
-                        <div class="collapse" id="collapseAuthentication" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('all.customers') }}">Customers List</a>
-                                <a class="nav-link" href="{{ route('sales.pending') }}">Pending Customer Order</a> 
-                            </nav>
-                        </div>
                     </div>
             </nav>
         </div>
@@ -137,7 +140,7 @@ Products
                     <div class="d-flex align-items-center justify-content-between small">
                         <div class="text-muted">Copyright &copy; Zaw Min Mobile</div>
                         <div>
-                            <a href="{{ route('privacy_policy') }}">Privacy Policy</a>            
+                            <a href="{{ route('privacy_policy') }}">Privacy Policy</a>
                         </div>
                     </div>
                 </div>
@@ -148,8 +151,7 @@ Products
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="{{ asset('backend') }}/js/scripts.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
-    <script src="{{ asset('backend') }}/assets/demo/chart-area-demo.js"></script>
-    <script src="{{ asset('backend') }}/assets/demo/chart-bar-demo.js"></script>
+
 
     <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
@@ -161,7 +163,7 @@ Products
     <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.colVis.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
- @stack('scripts')
+    @stack('scripts')
     @yield('script')
 </body>
 

@@ -9,19 +9,16 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    // Show profile form
     public function edit()
     {
         $user = Auth::user();
         return view('profile', compact('user')); 
     }
 
-    // Update profile
     public function update(Request $request)
     {
         $user = Auth::user();
 
-        // Validate input
         $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
@@ -35,11 +32,9 @@ class ProfileController extends Controller
             ],
         ]);
 
-        // Update allowed fields
         $user->name = $request->name;
         $user->phone = $request->phone;
 
-        // Only update password if provided
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
         }

@@ -10,8 +10,7 @@
                         <h3 class="text-center my-4">Customer Orders</h3>
                     </div>
                     <div class="card-body">
-                        <x-alert-errors />
-
+                     
                         <!-- Tabs -->
                         <ul class="nav nav-tabs" id="orderTab" role="tablist">
                             <li class="nav-item">
@@ -86,11 +85,8 @@
                                         <thead class="thead-dark">
                                             <tr>
                                                 <th>Sale ID</th>
-                                                <th>Customer</th>
                                                 <th>Total Quantity</th>
                                                 <th>Total Price</th>
-                                                <th>Order Status</th>
-                                                <th>Payment Status</th>
                                                 <th>Action</th>
                                             </tr>
                                         </thead>
@@ -98,13 +94,10 @@
                                             @foreach($sales as $sale)
                                             <tr>
                                                 <td>{{ $sale->id }}</td>
-                                                <td>{{ $sale->customer->name }}</td>
                                                 <td>{{ $sale->total_quantity }}</td>
                                                 <td>{{ number_format($sale->total_price,2) }}</td>
-                                                <td>{{ ucfirst($sale->order_status) }}</td>
-                                                <td>{{ ucfirst($sale->payment_status) }}</td>
                                                 <td>
-                                                    <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-info">View</a>
+                                                    <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-info">View Details</a>
                                                 </td>
                                             </tr>
                                             @endforeach

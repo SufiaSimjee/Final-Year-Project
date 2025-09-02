@@ -2,23 +2,20 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\InvoiceController;
-use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BrandController;
-use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\DashboardController;
 
+Route::get('/', function () {
+    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
+});
 
 // ==================== AUTHENTICATED ROUTES ====================
 Route::middleware(['auth'])->group(function () {
-
-    Route::get('/', fn() => view('welcome'));
-    Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
-
     // ==================== PRODUCTS ====================
     Route::get('/add-product', [ProductController::class, 'create'])->name('add.product');
     Route::post('/insert-product', [ProductController::class, 'store']);
@@ -31,12 +28,17 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/delete-product/{id}', [ProductController::class, 'destroy'])->name('delete.product');
 
     // ==================== PURCHASES ====================
-    Route::get('/purchase-product/{id}', [PurchaseController::class, 'purchaseForm'])->name('purchase.product');
-    Route::post('/purchase-product/{id}', [PurchaseController::class, 'storePurchase'])->name('purchase.store');
-    Route::post('/purchase-order/{id}/update-status', [PurchaseController::class, 'updatePurchaseStatus'])->name('purchase.updateStatus');
+    // Purchase Orders
+    Route::get('purchase-orders/create/{supplier_id}', [PurchaseOrderController::class, 'create'])
+        ->name('purchase-orders.create');
+    Route::post('purchase-orders', [PurchaseOrderController::class, 'store'])->name('purchase-orders.store');
+    Route::get('purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase-orders.index');
+    Route::get('purchase-orders/{id}', [PurchaseOrderController::class, 'show'])->name('purchase-orders.show');
+    Route::post('purchase-orders/{id}/update-status', [PurchaseOrderController::class, 'updateStatus'])->name('purchase-orders.updateStatus');
+    Route::get('purchase-orders/pending', [PurchaseOrderController::class, 'pendingOrders'])->name('purchase-orders.pending');
+    Route::get('purchase-orders/{id}/invoice', [PurchaseOrderController::class, 'generateInvoicePdf'])->name('purchase-orders.invoice');
 
     // -------------------------------- SALES -----------------------------------
-
     Route::get('/sales', [SaleController::class, 'index'])->name('sales.index');
     Route::get('/sales/pending', [SaleController::class, 'pendingSales'])->name('sales.pending');
     Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
@@ -46,9 +48,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/sales/{id}/invoice-pdf', [SaleController::class, 'generateInvoicePdf'])->name('sales.invoice.pdf');
 
     // -------------------------------- Dashboard  -----------------------------------
-    Route::get('/dashboard/pending-purchases', [PurchaseController::class, 'pendingPurchases'])->name('dashboard.pending');
-    Route::post('/dashboard/pending-purchases/update/{id}', [PurchaseController::class, 'updatePurchaseStatus'])->name('dashboard.pending.update');
-
+    Route::get('dashboard/pending-purchases', [PurchaseOrderController::class, 'pendingOrders'])->name('purchase-orders.pending');
+    Route::post('/dashboard/pending-purchases/update/{id}', [PurchaseOrderController::class, 'updatePurchaseStatus'])->name('dashboard.pending.update');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/low-stock-products', [DashboardController::class, 'lowStockProducts'])->name('low-stock-products');
 
@@ -83,13 +84,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/brands/{id}/edit', [BrandController::class, 'edit'])->name('brands.edit');
     Route::put('/brands/{id}', [BrandController::class, 'update'])->name('brands.update');
     Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
+
+    //--------------------------------- Privacy policy -------------------------------------
+    Route::get('/privacy-policy', [DashboardController::class, 'privacyPolicy'])->name('privacy_policy');
+
+    // -------------------------------- Chart Data endpoints ---------------------------------
+    Route::get('/dashboard/monthly-revenue', [DashboardController::class, 'getMonthlyRevenue']);
+    Route::get('/dashboard/monthly-spend', [DashboardController::class, 'getMonthlySpend']);
 });
 
-//--------------------------------- Privacy policy -------------------------------------
-Route::get('/privacy-policy', [DashboardController::class, 'privacyPolicy'])->name('privacy_policy');
-
-// Chart data endpoints
-Route::get('/dashboard/monthly-revenue', [DashboardController::class, 'getMonthlyRevenue']);
-Route::get('/dashboard/monthly-spend', [DashboardController::class, 'getMonthlySpend']);
 
 require __DIR__ . '/auth.php';

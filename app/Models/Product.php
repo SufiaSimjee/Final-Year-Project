@@ -20,8 +20,8 @@ class Product extends Model
         'warranty_period',
         'low_stock_threshold',
         'image',
-        'category_id',  
-        'brand_id',     
+        'category_id',
+        'brand_id',
     ];
 
     // Relationships
@@ -35,9 +35,8 @@ class Product extends Model
         return $this->belongsTo(Brand::class);
     }
 
-    public function purchases()
+    public function purchaseOrderItems()
     {
-    return $this->hasMany(PurchaseOrder::class);
+        return $this->hasMany(PurchaseOrderItem::class);
     }
-
 }

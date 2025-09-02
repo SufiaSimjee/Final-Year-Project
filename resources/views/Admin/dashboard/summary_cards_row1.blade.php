@@ -12,7 +12,7 @@
         <div class="card bg-info text-white mb-4">
             <div class="card-body">Pending Purchase Products</div>
             <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{{ route('dashboard.pending') }}">View Details</a>
+                <a class="small text-white stretched-link" href="{{ route('purchase-orders.pending') }}">View Details</a>
                 <div class="small text-white"><i class="fas fa-angle-right"></i></div>
             </div>
         </div>

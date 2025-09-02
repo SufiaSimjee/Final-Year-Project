@@ -11,17 +11,15 @@ use App\Models\User;
 use App\Mail\LowStockNotification;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
-use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class SaleController extends Controller
 {
-    // Show form to create new sale
     public function create(Request $request)
     {
         $customers = Customer::all();
         $products = Product::all();
 
-        // Get sales history, optionally filter by customer
         $salesQuery = Sale::with('customer')->orderBy('created_at', 'desc');
         if ($request->has('customer_id') && $request->customer_id != '') {
             $salesQuery->where('customer_id', $request->customer_id);
@@ -46,7 +44,6 @@ class SaleController extends Controller
                 $totalQuantity = 0;
                 $totalPrice = 0;
 
-                // Prepare products for lookup
                 $productIds = collect($request->products)->pluck('product_id')->toArray();
                 $products = Product::whereIn('id', $productIds)->get()->keyBy('id');
 
@@ -96,12 +93,10 @@ class SaleController extends Controller
 
             return redirect()->back()->with('success', 'Order recorded successfully!');
         } catch (\Exception $e) {
-            // Catch any error and show it to the user
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
-    // List all sales
     public function index(Request $request)
     {
         $customers = Customer::all();
@@ -116,7 +111,6 @@ class SaleController extends Controller
         return view('sales.index', compact('customers', 'products', 'sales'));
     }
 
-    // Show sale details
     public function show($id)
     {
         $sale = Sale::with('saleDetails.product', 'customer')->findOrFail($id);
@@ -139,25 +133,23 @@ class SaleController extends Controller
         return redirect()->back()->with('success', 'Sale status updated successfully!');
     }
 
-public function pendingSales()
-{
-    $pendingSales = Sale::with(['customer', 'saleDetails.product'])
-        ->where('order_status', 'pending')
-        ->orderBy('created_at', 'desc')
-        ->get();
+    public function pendingSales()
+    {
+        $pendingSales = Sale::with(['customer', 'saleDetails.product'])
+            ->where('order_status', 'pending')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-    return view('admin.pending_sales', compact('pendingSales'));
-}
+        return view('admin.pending_sales', compact('pendingSales'));
+    }
 
-public function generateInvoicePdf($id)
-{
-    $sale = Sale::with(['customer', 'saleDetails.product'])->findOrFail($id);
+    public function generateInvoicePdf($id)
+    {
+        $sale = Sale::with(['customer', 'saleDetails.product'])->findOrFail($id);
 
-    $pdf = PDF::loadView('admin.invoice_pdf', compact('sale'))
-              ->setPaper('a4', 'portrait');
+        $pdf = PDF::loadView('admin.invoice_pdf', compact('sale'))
+            ->setPaper('a4', 'portrait');
 
-    // Download the PDF with a filename
-    return $pdf->download('Invoice_'.$sale->id.'.pdf');
-}
-
+        return $pdf->download('Invoice_' . $sale->id . '.pdf');
+    }
 }

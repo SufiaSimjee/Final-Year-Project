@@ -51,11 +51,16 @@
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                            <a href="{{ route('suppliers.destroy', $row->id) }}" class="btn btn-danger">Delete</a>
+                                  <a href="{{ route('purchase-orders.create', $row->id) }}" class="btn btn-sm btn-primary">Purchase</a>
+
+
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- Purchase Button -->
+                        <a href="{{ route('purchase-orders.create', $row->id) }}" class="btn btn-sm btn-primary">Purchase</a>
 
 
                         </td>

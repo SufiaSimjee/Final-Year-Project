@@ -7,20 +7,17 @@ use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
-    // Show all customers
     public function index()
     {
         $customers = Customer::all();
         return view('Admin.all_customers', compact('customers'));
     }
 
-    // Show create form
     public function create()
     {
         return view('Admin.add_customer');
     }
 
-    // Store customer
     public function store(Request $request)
     {
         try {
@@ -38,20 +35,17 @@ class CustomerController extends Controller
         }
     }
 
-    // Show edit form
     public function edit($id)
     {
         $customers = Customer::where('id', $id)->first();
         return view('Admin.edit_customer', compact('customers'));
     }
 
-    // Update customer data
     public function update(Request $request, $id)
     {
         $customer = Customer::findOrFail($id);
 
         try {
-            // Update customer data using all input from the request
             $customer->update($request->all());
 
             return redirect()->route('all.customers')->with('success', 'Customer updated successfully!');
@@ -68,8 +62,6 @@ class CustomerController extends Controller
         }
     }
 
-
-    // Delete customer
     public function destroy($id)
     {
         $customer = Customer::findOrFail($id);

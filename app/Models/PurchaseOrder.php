@@ -10,27 +10,20 @@ class PurchaseOrder extends Model
     use HasFactory;
 
     protected $fillable = [
-        'product_id',
         'supplier_id',
-        'quantity',
-        'unit_price',
+        'total_quantity',
         'total_price',
-        'status',
+        'order_status',
+        'payment_status'
     ];
 
-    /**
-     * Relationship: PurchaseOrder belongs to a Product
-     */
-    public function product()
-    {
-        return $this->belongsTo(Product::class);
-    }
-
-    /**
-     * Relationship: PurchaseOrder belongs to a Supplier
-     */
     public function supplier()
     {
         return $this->belongsTo(Supplier::class);
+    }
+
+    public function items()
+    {
+        return $this->hasMany(PurchaseOrderItem::class);
     }
 }
