@@ -25,7 +25,9 @@
             @endforeach
         </ul>
         @else
-        <p class="text-center small mb-0">All products have sufficient stock.</p>
+        <div class="alert alert-success text-center small mb-0" role="alert">
+                ✅ All products have sufficient stock.
+            </div>
         @endif
     </div>
 </div>
