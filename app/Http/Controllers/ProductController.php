@@ -34,7 +34,7 @@ class ProductController extends Controller
             'color' => 'nullable|string',
             'stock_quantity' => 'required|integer',
             'sale_price' => 'required|numeric',
-            'warranty_period' => 'nullable|integer|max:12', 
+            'warranty_period' => 'nullable|integer|max:12',
             'low_stock_threshold' => 'required|integer',
             'image' => 'nullable|image',
         ]);
@@ -102,7 +102,7 @@ class ProductController extends Controller
             'color' => 'nullable|string',
             'stock_quantity' => 'required|integer',
             'sale_price' => 'required|numeric',
-            'warranty_period' => 'nullable|integer|max:12', 
+            'warranty_period' => 'nullable|integer|max:12',
             'low_stock_threshold' => 'required|integer',
             'image' => 'nullable|image',
         ]);
@@ -161,5 +161,31 @@ class ProductController extends Controller
         } catch (\Exception $e) {
             return redirect()->route('all.product')->with('error', 'Failed to delete product. Please try again.');
         }
+    }
+
+    public function productsByBrand($brandId)
+    {
+        // Get brand with its products and their categories
+        $brand = Brand::findOrFail($brandId);
+        $products = Product::with('category')
+            ->where('brand_id', $brandId)
+            ->get();
+
+        $productCount = $products->count();
+
+        return view('admin.brand_products', compact('brand', 'products', 'productCount'));
+    }
+
+    public function productsByCategory($categoryId)
+    {
+        // Get category with its products and their brands
+        $category = Category::findOrFail($categoryId);
+        $products = Product::with('brand')
+            ->where('category_id', $categoryId)
+            ->get();
+
+        $productCount = $products->count();
+
+        return view('admin.category_products', compact('category', 'products', 'productCount'));
     }
 }

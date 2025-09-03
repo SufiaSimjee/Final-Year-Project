@@ -21,6 +21,9 @@
                         <td>{{ $brand->name }}</td>
                         <td>{{ $brand->description }}</td>
                         <td>
+                            <!-- View Products Button -->
+                          <a href="{{ route('brands.products', $brand->id) }}" class="btn btn-sm btn-info">View Products</a>
+
                             <!-- Edit Button -->
                             <a href="{{ route('brands.edit', $brand->id) }}" class="btn btn-sm btn-warning">Edit</a>
 
@@ -72,18 +75,17 @@
     $('#dataTable').DataTable({
         columnDefs: [{
             bSortable: false,
-            targets: [2]  
+            targets: [2]
         }],
         dom: 'lBfrtip',
-        buttons: [
-            {
+        buttons: [{
                 extend: 'copyHtml5',
                 exportOptions: {
                     modifier: {
                         page: 'current'
                     },
-                    columns: [0, 1],  
-                    stripHtml: true  
+                    columns: [0, 1],
+                    stripHtml: true
                 }
             },
             {
@@ -92,8 +94,8 @@
                     modifier: {
                         page: 'current'
                     },
-                    columns: [0, 1],  
-                    stripHtml: true  
+                    columns: [0, 1],
+                    stripHtml: true
                 }
             },
             {
@@ -102,11 +104,11 @@
                     modifier: {
                         page: 'current'
                     },
-                    columns: [0, 1],  
-                    stripHtml: true  
+                    columns: [0, 1],
+                    stripHtml: true
                 }
             },
-            'colvis'  
+            'colvis'
         ],
     });
 </script>

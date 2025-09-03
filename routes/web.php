@@ -91,6 +91,10 @@ Route::middleware(['auth'])->group(function () {
     // -------------------------------- Chart Data endpoints ---------------------------------
     Route::get('/dashboard/monthly-revenue', [DashboardController::class, 'getMonthlyRevenue']);
     Route::get('/dashboard/monthly-spend', [DashboardController::class, 'getMonthlySpend']);
+
+    //--------------------- total products in brand and category -------------------------
+    Route::get('/brands/{id}/products', [ProductController::class, 'productsByBrand'])->name('brands.products');
+    Route::get('/categories/{id}/products', [ProductController::class, 'productsByCategory'])->name('categories.products');
 });
 
 

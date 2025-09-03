@@ -23,6 +23,9 @@
                         <td>{{ $category->name }}</td>
                         <td>{{ $category->description }}</td>
                         <td>
+                            <!-- Categories product -->
+                            <a href="{{ route('categories.products', $category->id) }}" class="btn btn-sm btn-info">View Products</a>
+     
                             <!-- Edit Button -->
                             <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-sm btn-warning">Edit</a>
 
