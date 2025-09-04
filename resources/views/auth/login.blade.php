@@ -40,17 +40,19 @@
                                 <input type="password" name="password" id="password" placeholder="Password" required="" />
                             </div>
 
+
+                            <input type="checkbox" name="remember" id="remember" class="agree-term" />
+                            <label for="remember" class="label-agree-term">
+                                <span><span></span></span>Remember Me
+                            </label>
+
+                            <a href="{{ route('password.request') }}" class="forgot-password-link">Forgot Password?</a><br>
+
                             <div class="form-group form-button">
                                 <input type="submit" name="signin" id="signin" class="form-submit" value="Log in" />
                             </div>
-                            <div class="form-group">
-                                <input type="checkbox" name="remember" id="remember" class="agree-term" />
-                                <label for="remember" class="label-agree-term">
-                                    <span><span></span></span>Remember Me
-                                </label>
-                            </div>
-                            <a href="{{ route('password.request') }}" class="forgot-password-link">Forgot Password?</a><br>
-                            <a href="{{ route('register') }}" class="signup-image-link">Create an account</a>
+
+                            <a href="{{ route('register') }}" class="signup-image-link">Create an account ?</a>
                         </form>
                     </div>
                 </div>
