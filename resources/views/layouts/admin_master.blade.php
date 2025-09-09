@@ -58,20 +58,20 @@ Products
                         </a>
                         <div class="sb-sidenav-menu-heading">Interface</div>
 
-                   {{-- Employee Section: Only for Admin --}}
-@if(auth()->user()->role === 'admin')
-    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEmployee" aria-expanded="false">
-        <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
-        Employee
-        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-    </a>
-    <div class="collapse" id="collapseEmployee" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
-        <nav class="sb-sidenav-menu-nested nav">
-            <a class="nav-link" href="{{ route('admin.create-employee') }}">New Employee</a>
-            <a class="nav-link" href="{{ route('admin.list-employee') }}">Employees List</a>
-        </nav>
-    </div>
-@endif
+                        {{-- Employee Section: Only for Admin --}}
+                        @if(auth()->user()->role === 'admin')
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEmployee" aria-expanded="false">
+                            <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
+                            Employee
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseEmployee" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('admin.create-employee') }}">New Employee</a>
+                                <a class="nav-link" href="{{ route('admin.list-employee') }}">Employees List</a>
+                            </nav>
+                        </div>
+                        @endif
 
 
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSupplier" aria-expanded="false" aria-controls="collapseSupplier">

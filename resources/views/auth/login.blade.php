@@ -3,64 +3,53 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Zaw Min Mobile</title>
-
-    <!-- Font Icon -->
-    <link rel="stylesheet" href="{{ asset('frontend') }}/fonts/material-icon/css/material-design-iconic-font.min.css">
-
-    <!-- Main css -->
-    <link rel="stylesheet" href="{{ asset('frontend') }}/css/style.css">
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 
-<body>
+<body class="bg-light">
 
-    <div class="main">
-        <!-- Sing in  Form -->
-        <section class="sign-in">
-            <div class="container">
-                <div class="signin-content">
-                    <div class="signin-image">
-                        <figure><img src="{{ asset('frontend') }}/images/login.avif" alt="sing up image"></figure>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="card shadow-sm rounded-lg w-100 my-3" style="max-width: 400px;">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">Log In</h3>
 
+                <!-- Validation Errors -->
+                <x-auth-validation-errors class="mb-3 text-danger" :errors="$errors" />
+
+                <!-- Login Form -->
+                <form method="POST" action="{{ route('login') }}">
+                    @csrf
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control rounded" name="email" id="email" placeholder="Enter email" required>
                     </div>
 
-                    <div class="signin-form">
-                        <h2 class="form-title">Log In</h2>
-                        <x-auth-validation-errors class="mb-4 text-red-600" :errors="$errors" />
-                        <form method="POST" action="{{ route('login') }}" class="register-form" id="login-form">
-                            @csrf
-                            <div class="form-group">
-                                <label for="email"><i class="zmdi zmdi-account material-icons-name"></i></label>
-                                <input type="email" name="email" id="email" placeholder="Email" required="" />
-                            </div>
-                            <div class="form-group">
-                                <label for="password"><i class="zmdi zmdi-lock"></i></label>
-                                <input type="password" name="password" id="password" placeholder="Password" required="" />
-                            </div>
-
-
-                            <div class="remember-forgot-container">
-                                <a href="{{ route('password.request') }}" class="forgot-password-link">Forgot Password?</a>
-                            </div>
-
-                            <div class="form-group form-button">
-                                <input type="submit" name="signin" id="signin" class="form-submit" value="Log in" />
-                            </div>
-
-                           
-                        </form>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control  rounded" name="password" id="password" placeholder="Password" required>
                     </div>
-                </div>
+
+                    <div class="form-group d-flex justify-content-between align-items-center">
+                        <a href="{{ route('password.request') }}">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn rounded">Log In</button>
+                </form>
+
+                <p class="text-center text-muted mt-3 small">© 2025 Zaw Min Mobile</p>
             </div>
-        </section>
-
+        </div>
     </div>
 
-    <!-- JS -->
-    <script src="{{ asset('frontend') }}/vendor/jquery/jquery.min.js"></script>
-    <script src="{{ asset('frontend') }}/js/main.js"></script>
-</body>
+    <!-- Bootstrap 4 JS dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
+</body>
 </html>
