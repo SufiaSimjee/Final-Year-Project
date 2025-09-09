@@ -1,4 +1,4 @@
-<div class="card mb-3">
+<div class="card mb-3 bg-light">
     <div class="card-body p-2">
         <h3 class="text-danger fw-bold text-center mb-2">Low Stock Products</h3>
         <p class="text-center text-danger mb-3">

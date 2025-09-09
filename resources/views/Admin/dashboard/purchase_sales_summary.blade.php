@@ -1,4 +1,4 @@
-<div class="card mb-3">
+<div class="card mb-3 bg-light">
     <div class="card-body p-2">
         <h5 class="text-primary fw-bold text-center mb-3">Purchase & Sales Summary</h5>
 
