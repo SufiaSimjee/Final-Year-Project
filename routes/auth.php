@@ -2,76 +2,89 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Http\Request;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use App\Http\Controllers\ProfileController;
-
+use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Models\User;
+use Illuminate\Support\Facades\URL;
 
-Route::get('/register', [RegisteredUserController::class, 'create'])
-    ->middleware('guest')
-    ->name('register');
+// ------------------- Login Routes -------------------
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+});
 
-Route::post('/register', [RegisteredUserController::class, 'store'])
-    ->middleware('guest');
+// ------------------- Authenticated Routes -------------------
+Route::middleware('auth')->group(function () {
+    // Logout
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-Route::get('/login', [AuthenticatedSessionController::class, 'create'])
-    ->middleware('guest')
-    ->name('login');
+    // Profile
+    Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile');
+    Route::put('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
 
-Route::post('/login', [AuthenticatedSessionController::class, 'store'])
-    ->middleware('guest');
-
-Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
-    ->middleware('guest')
-    ->name('password.reset');
-
-Route::post('/reset-password', [NewPasswordController::class, 'store'])
-    ->middleware('guest')
-    ->name('password.update');
-
-Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
-    ->middleware('guest')
-    ->name('password.request');
-
-Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
-    ->middleware('guest')
-    ->name('password.email');
-
-Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
-    ->middleware('auth')
-    ->name('logout');
-
-// Email Verification Routes 
-Route::middleware(['auth'])->group(function () {
-
-    // Verification notice
+    // Email Verification Notice
     Route::get('/email/verify', function () {
         return view('auth.verify-email');
     })->name('verification.notice');
 
-    // Verify email
-    Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
-        $request->fulfill();
-        return redirect('/dashboard'); // Redirect after verification
-    })->middleware(['signed'])->name('verification.verify');
-
     // Resend verification email
     Route::post('/email/verification-notification', function (Request $request) {
-        try {
-            $request->user()->sendEmailVerificationNotification();
-            return back()->with('status', 'verification-link-sent');
-        } catch (\Exception $e) {
-            return back()->withErrors(['email' => 'Failed to send verification email. Please try again.']);
-        }
+        $request->user()->sendEmailVerificationNotification();
+        return back()->with('status', 'Verification link sent!');
     })->name('verification.send');
 });
 
+// ------------------- Email Verification (Signed, No Auth Required) -------------------
+Route::get('/email/verify/{id}/{hash}', function ($id, $hash, Request $request) {
+    $user = User::findOrFail($id);
 
-// ------------------- Profile -------------------
-Route::middleware(['auth'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
-    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update'); 
+    // Validate signed URL
+    if (!URL::hasValidSignature($request)) {
+        abort(403, 'Invalid or expired verification link.');
+    }
+
+    // Verify the hash
+    if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
+        abort(403, 'Invalid verification link.');
+    }
+
+    // Mark email as verified
+    if (! $user->hasVerifiedEmail()) {
+        $user->markEmailAsVerified();
+    }
+
+    return redirect('/login')->with('status', 'Email verified successfully! You can now log in.');
+})->name('verification.verify');
+
+// ------------------- Admin Employee Management -------------------
+Route::middleware(['auth', 'admin'])->group(function () {
+    // Create employee
+    Route::get('/admin/create-employee', [RegisteredUserController::class, 'createForAdmin'])
+        ->name('admin.create-employee');
+    Route::post('/admin/store-employee', [RegisteredUserController::class, 'storeForAdmin'])
+        ->name('admin.store-employee');
+
+    // Employee list
+    Route::get('/admin/list-employee', [RegisteredUserController::class, 'index'])
+        ->name('admin.list-employee');
+
+    // Edit employee
+    // Route::get('/admin/employee/{id}/edit', [RegisteredUserController::class, 'editForAdmin'])
+    //     ->name('admin.edit-employee');
+    // Route::put('/admin/employee/{id}', [RegisteredUserController::class, 'updateForAdmin'])
+    //     ->name('admin.update-employee');
+
+    // Delete employee
+    Route::delete('/admin/employee/{id}', [RegisteredUserController::class, 'destroyForAdmin'])
+        ->name('admin.delete-employee');
+});
+
+// ------------------- Password Reset -------------------
+Route::middleware('guest')->group(function () {
+    Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.update');
+    Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
 });

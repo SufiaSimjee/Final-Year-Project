@@ -20,7 +20,7 @@ class CreateUsersTable extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone')->unique(); 
-            $table->enum('role', ['admin', 'employer'])->default('admin'); 
+            $table->enum('role', ['admin', 'employer'])->default('employer'); 
             $table->rememberToken();
             $table->timestamps();
         });

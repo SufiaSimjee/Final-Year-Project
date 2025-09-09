@@ -25,6 +25,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // Define a gate to allow only admins to create employees
+        Gate::define('create-employees', function ($user) {
+            return $user->role === 'admin';
+        });
     }
 }
