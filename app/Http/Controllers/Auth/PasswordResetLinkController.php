@@ -8,11 +8,13 @@ use Illuminate\Support\Facades\Password;
 
 class PasswordResetLinkController extends Controller
 {
+    // Show the forgot password form to the user
     public function create()
     {
         return view('auth.forgot-password');
     }
 
+    //Handle the submission of the "Forgot Password" form
     public function store(Request $request)
     {
         $request->validate(['email' => 'required|email']);

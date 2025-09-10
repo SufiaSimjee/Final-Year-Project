@@ -25,9 +25,7 @@
                         <td>{{ $employee->phone }}</td>
                         <td>{{ ucfirst($employee->role) }}</td>
                         <td>
-                            <!-- Edit Button -->
-                         
-
+                            
                             <!-- Delete Button triggers modal -->
                             <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#deleteModal{{ $employee->id }}">
                                 Delete
@@ -71,25 +69,32 @@
 
 @section('script')
 <script>
-    // Initialize DataTable
     $('#employeeTable').DataTable({
         columnDefs: [{
             bSortable: false,
-            targets: [4] // Disable sorting on action column
+            targets: [4] 
         }],
         dom: 'lBfrtip',
-        buttons: [
-            {
+        buttons: [{
                 extend: 'copyHtml5',
-                exportOptions: { columns: [0,1,2,3], stripHtml: true }
+                exportOptions: {
+                    columns: [0, 1, 2, 3],
+                    stripHtml: true
+                }
             },
             {
                 extend: 'excelHtml5',
-                exportOptions: { columns: [0,1,2,3], stripHtml: true }
+                exportOptions: {
+                    columns: [0, 1, 2, 3],
+                    stripHtml: true
+                }
             },
             {
                 extend: 'pdfHtml5',
-                exportOptions: { columns: [0,1,2,3], stripHtml: true }
+                exportOptions: {
+                    columns: [0, 1, 2, 3],
+                    stripHtml: true
+                }
             },
             'colvis'
         ],

@@ -1,26 +1,26 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Http\Request;
+
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Models\User;
-use Illuminate\Support\Facades\URL;
 
-// ------------------- Login Routes -------------------
+use App\Models\User;
+
+// Login 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 });
 
-// ------------------- Authenticated Routes -------------------
+// Authenticated Routes
 Route::middleware('auth')->group(function () {
-    // Logout
+    
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-
-    // Profile
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile');
     Route::put('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
 
@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
     })->name('verification.send');
 });
 
-// ------------------- Email Verification (Signed, No Auth Required) -------------------
+//  Email Verification (Signed, No Auth Required) 
 Route::get('/email/verify/{id}/{hash}', function ($id, $hash, Request $request) {
     $user = User::findOrFail($id);
 
@@ -58,30 +58,23 @@ Route::get('/email/verify/{id}/{hash}', function ($id, $hash, Request $request) 
     return redirect('/login')->with('status', 'Email verified successfully! You can now log in.');
 })->name('verification.verify');
 
-// ------------------- Admin Employee Management -------------------
-Route::middleware(['auth', 'admin'])->group(function () {
-    // Create employee
+// Employee Management
+Route::middleware(['auth', 'role.admin-manager'])->group(function () {
+
     Route::get('/admin/create-employee', [RegisteredUserController::class, 'createForAdmin'])
         ->name('admin.create-employee');
+
     Route::post('/admin/store-employee', [RegisteredUserController::class, 'storeForAdmin'])
         ->name('admin.store-employee');
 
-    // Employee list
     Route::get('/admin/list-employee', [RegisteredUserController::class, 'index'])
         ->name('admin.list-employee');
 
-    // Edit employee
-    // Route::get('/admin/employee/{id}/edit', [RegisteredUserController::class, 'editForAdmin'])
-    //     ->name('admin.edit-employee');
-    // Route::put('/admin/employee/{id}', [RegisteredUserController::class, 'updateForAdmin'])
-    //     ->name('admin.update-employee');
-
-    // Delete employee
     Route::delete('/admin/employee/{id}', [RegisteredUserController::class, 'destroyForAdmin'])
         ->name('admin.delete-employee');
 });
 
-// ------------------- Password Reset -------------------
+// Password Reset 
 Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.update');

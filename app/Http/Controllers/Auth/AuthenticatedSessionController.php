@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthenticatedSessionController extends Controller
 {
+    // Show the login form to the user
     public function create()
     {
         return view('auth.login');
     }
 
+    // Handle login form submission
     public function store(Request $request)
     {
         $request->validate([
@@ -31,6 +33,7 @@ class AuthenticatedSessionController extends Controller
         ]);
     }
 
+    // Handle user logout
     public function destroy(Request $request)
     {
         Auth::logout();

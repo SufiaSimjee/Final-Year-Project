@@ -11,17 +11,13 @@ use Illuminate\Support\Str;
 
 class NewPasswordController extends Controller
 {
-    /**
-     * Display the password reset view.
-     */
+    // Show the password reset form
     public function create(Request $request)
     {
         return view('auth.reset-password', ['request' => $request]);
     }
 
-    /**
-     * Handle an incoming new password request.
-     */
+    // Handle the password reset form submission
     public function store(Request $request)
     {
         $request->validate([
@@ -33,13 +29,14 @@ class NewPasswordController extends Controller
                 'confirmed',
                 'min:8',
                 'max:16',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z]).{8,16}$/'
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}$/'
             ],
         ], [
             'password.regex' => 'Password must be 8-16 characters long and 
             include at least one uppercase and one lowercase letter.',
         ]);
 
+        // Attempt to reset the password using Laravel's Password broker
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function ($user) use ($request) {
@@ -52,15 +49,14 @@ class NewPasswordController extends Controller
             }
         );
 
+        // Check the result and redirect accordingly
         return $status == Password::PASSWORD_RESET
             ? redirect()->route('login')->with('status', __($status))
             : back()->withInput($request->only('email'))
             ->withErrors(['email' => __($status)]);
     }
 
-    /**
-     * Send password reset link email.
-     */
+    // Send a password reset link to the user's email
     public function sendResetLinkEmail(Request $request)
     {
         $request->validate([
