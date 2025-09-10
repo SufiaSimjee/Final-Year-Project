@@ -61,16 +61,16 @@ Route::get('/email/verify/{id}/{hash}', function ($id, $hash, Request $request) 
 // Employee Management
 Route::middleware(['auth', 'role.admin-manager'])->group(function () {
 
-    Route::get('/admin/create-employee', [RegisteredUserController::class, 'createForAdmin'])
+    Route::get('/create-employee', [RegisteredUserController::class, 'createForAdmin'])
         ->name('admin.create-employee');
 
-    Route::post('/admin/store-employee', [RegisteredUserController::class, 'storeForAdmin'])
+    Route::post('/store-employee', [RegisteredUserController::class, 'storeForAdmin'])
         ->name('admin.store-employee');
 
-    Route::get('/admin/list-employee', [RegisteredUserController::class, 'index'])
+    Route::get('/list-employee', [RegisteredUserController::class, 'index'])
         ->name('admin.list-employee');
 
-    Route::delete('/admin/employee/{id}', [RegisteredUserController::class, 'destroyForAdmin'])
+    Route::delete('/employee/{id}', [RegisteredUserController::class, 'destroyForAdmin'])
         ->name('admin.delete-employee');
 });
 

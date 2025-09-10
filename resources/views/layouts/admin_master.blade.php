@@ -58,8 +58,8 @@ Products
                         </a>
                         <div class="sb-sidenav-menu-heading">Interface</div>
 
-                        {{-- Employee Section: Only for Admin --}}
-                        @if(auth()->user()->role === 'admin')
+                        {{-- Employee Section: Only for Admin or Manager --}}
+                        @if(in_array(auth()->user()->role, ['admin', 'manager']))
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEmployee" aria-expanded="false">
                             <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
                             Employee
@@ -72,7 +72,6 @@ Products
                             </nav>
                         </div>
                         @endif
-
 
                         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSupplier" aria-expanded="false" aria-controls="collapseSupplier">
                             <div class="sb-nav-link-icon"><i class="fas fa-truck"></i></div>
