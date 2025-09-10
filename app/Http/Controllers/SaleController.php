@@ -83,9 +83,9 @@ class SaleController extends Controller
 
                     // Send low stock email if stock falls below threshold
                     if ($product->stock_quantity <= $product->low_stock_threshold) {
-                        $admins = User::where('role', 'admin')->get();
-                        foreach ($admins as $admin) {
-                            Mail::to($admin->email)->send(new LowStockNotification($product));
+                        $users = User::whereIn('role', ['admin', 'manager'])->get();
+                        foreach ($users as $user) {
+                            Mail::to($user->email)->send(new LowStockNotification($product));
                         }
                     }
                 }

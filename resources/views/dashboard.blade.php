@@ -18,10 +18,12 @@
                 @include('admin.dashboard.purchase_sales_summary')
             </div>
             <div class="col-lg-5 col-md-12 mb-4">
+                 @include('admin.dashboard.system_user')
                 @include('admin.dashboard.monthly_purchases_chart')
                 @include('admin.dashboard.monthly_sales_chart')
             </div>
         </div>
+
     </div>
 </main>
 @endsection

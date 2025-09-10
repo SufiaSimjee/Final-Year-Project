@@ -10,6 +10,7 @@ use App\Models\Customer;
 use App\Models\Product;
 use App\Models\PurchaseOrderItem;
 use App\Models\SaleDetail;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
@@ -22,6 +23,10 @@ class DashboardController extends Controller
         $totalBrands = Brand::count();
         $totalCustomers = Customer::count();
 
+        // Total managers and employees
+        $totalManagers = User::where('role', 'manager')->count();
+        $totalEmployees = User::where('role', 'employee')->count();
+
         // Low-stock products
         $lowStockProducts = Product::whereColumn('stock_quantity', '<', 'low_stock_threshold')
             ->select('id', 'product_code', 'name', 'stock_quantity', 'low_stock_threshold', 'image')
@@ -31,7 +36,7 @@ class DashboardController extends Controller
         $mostBoughtProduct = PurchaseOrderItem::select('product_id', DB::raw('SUM(quantity) as total_purchased'))
             ->groupBy('product_id')
             ->orderByDesc('total_purchased')
-            ->with('product') 
+            ->with('product')
             ->first();
 
         // Least bought product (including products with zero purchases)
@@ -71,6 +76,8 @@ class DashboardController extends Controller
             'totalCategories',
             'totalBrands',
             'totalCustomers',
+            'totalManagers',
+            'totalEmployees',
             'lowStockProducts',
             'mostBoughtProduct',
             'leastBoughtProduct',
@@ -114,22 +121,22 @@ class DashboardController extends Controller
     }
 
     public function getMonthlySpend()
-{
-    $monthlySpend = DB::table('purchase_orders')
-        ->select(
-            DB::raw('MONTH(created_at) as month'),
-            DB::raw('SUM(total_price) as total_spent')
-        )
-        ->where('order_status', 'received') 
-        ->whereYear('created_at', now()->year)
-        ->groupBy(DB::raw('MONTH(created_at)'))
-        ->pluck('total_spent', 'month'); 
+    {
+        $monthlySpend = DB::table('purchase_orders')
+            ->select(
+                DB::raw('MONTH(created_at) as month'),
+                DB::raw('SUM(total_price) as total_spent')
+            )
+            ->where('order_status', 'received')
+            ->whereYear('created_at', now()->year)
+            ->groupBy(DB::raw('MONTH(created_at)'))
+            ->pluck('total_spent', 'month');
 
-    $fullSpend = [];
-    for ($i = 1; $i <= 12; $i++) {
-        $fullSpend[$i] = $monthlySpend[$i] ?? 0; 
+        $fullSpend = [];
+        for ($i = 1; $i <= 12; $i++) {
+            $fullSpend[$i] = $monthlySpend[$i] ?? 0;
+        }
+
+        return response()->json($fullSpend);
     }
-
-    return response()->json($fullSpend);
-}
 }

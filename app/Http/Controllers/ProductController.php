@@ -59,10 +59,11 @@ class ProductController extends Controller
                 'brand_id' => $request->input('brand_id'),
             ]);
 
+            // send email
             if ($product->stock_quantity <= $product->low_stock_threshold) {
-                $admins = User::where('role', 'admin')->get();
-                foreach ($admins as $admin) {
-                    Mail::to($admin->email)->send(new LowStockNotification($product));
+                $users = User::whereIn('role', ['admin', 'manager'])->get();
+                foreach ($users as $user) {
+                    Mail::to($user->email)->send(new LowStockNotification($product));
                 }
             }
             return redirect()->route('all.product')->with('success', 'Product added successfully!');
@@ -134,9 +135,9 @@ class ProductController extends Controller
 
             // Send low stock email if stock below threshold
             if ($product->stock_quantity <= $product->low_stock_threshold) {
-                $admins = User::where('role', 'admin')->get();
-                foreach ($admins as $admin) {
-                    Mail::to($admin->email)->send(new LowStockNotification($product));
+                $users = User::whereIn('role', ['admin', 'manager'])->get();
+                foreach ($users as $user) {
+                    Mail::to($user->email)->send(new LowStockNotification($product));
                 }
             }
 
