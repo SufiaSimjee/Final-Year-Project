@@ -11,6 +11,7 @@ class Sale extends Model
 
     protected $fillable = [
         'customer_id',
+        'user_id',        
         'total_quantity',
         'total_price',
         'order_status',
@@ -20,6 +21,11 @@ class Sale extends Model
     public function customer()
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function saleDetails()

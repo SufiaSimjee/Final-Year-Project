@@ -47,7 +47,6 @@ class SaleController extends Controller
                 $productIds = collect($request->products)->pluck('product_id')->toArray();
                 $products = Product::whereIn('id', $productIds)->get()->keyBy('id');
 
-                // Check stock availability before creating sale
                 foreach ($request->products as $item) {
                     $product = $products[$item['product_id']];
                     if ($item['quantity'] > $product->stock_quantity) {
@@ -57,15 +56,14 @@ class SaleController extends Controller
                     $totalPrice += $product->sale_price * $item['quantity'];
                 }
 
-                // Create Sale
                 $sale = Sale::create([
                     'customer_id' => $request->customer_id,
+                    'user_id' => auth()->id(),
                     'total_quantity' => $totalQuantity,
                     'total_price' => $totalPrice,
                     'order_status' => 'pending',
                 ]);
 
-                // Create SaleDetails and update stock
                 foreach ($request->products as $item) {
                     $product = $products[$item['product_id']];
 
@@ -77,11 +75,9 @@ class SaleController extends Controller
                         'total_price' => $product->sale_price * $item['quantity'],
                     ]);
 
-                    // Reduce stock
                     $product->stock_quantity -= $item['quantity'];
                     $product->save();
 
-                    // Send low stock email if stock falls below threshold
                     if ($product->stock_quantity <= $product->low_stock_threshold) {
                         $users = User::whereIn('role', ['admin', 'manager'])->get();
                         foreach ($users as $user) {
@@ -96,6 +92,7 @@ class SaleController extends Controller
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
+
 
     public function index(Request $request)
     {
@@ -113,9 +110,10 @@ class SaleController extends Controller
 
     public function show($id)
     {
-        $sale = Sale::with('saleDetails.product', 'customer')->findOrFail($id);
+        $sale = Sale::with(['saleDetails.product', 'customer', 'user'])->findOrFail($id);
         return view('admin.sale_details', compact('sale'));
     }
+
 
 
     public function updateStatus(Request $request, $id)

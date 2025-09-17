@@ -48,7 +48,7 @@
                                         <select name="order_status" class="form-control">
                                             <option value="pending" {{ $sale->order_status == 'pending' ? 'selected' : '' }}>Pending</option>
                                             <option value="completed" {{ $sale->order_status == 'completed' ? 'selected' : '' }}>Completed</option>
-                                           
+
                                         </select>
                                     </td>
                                 </tr>
@@ -68,6 +68,22 @@
                             </table>
                             <button type="submit" class="btn btn-primary">Update Status</button>
                         </form>
+
+                        @if(in_array(auth()->user()->role, ['admin', 'manager']))
+                        <!-- Employee Info -->
+                        <h5 class="mt-4">Employee Information</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>ID</th>
+                                <td>{{ $sale->user ? $sale->user->id : 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Name</th>
+                                <td>{{ $sale->user ? $sale->user->name : 'N/A' }}</td>
+                            </tr>
+                        </table>
+                        @endif
+
 
                         <!-- Products in Sale -->
                         <h5 class="mt-4">Products</h5>

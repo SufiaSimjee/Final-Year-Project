@@ -13,16 +13,18 @@ class CreateSalesTable extends Migration
      */
     public function up()
     {
-         Schema::create('sales', function (Blueprint $table) {
+        Schema::create('sales', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('customer_id'); // Link to customer
-            $table->integer('total_quantity')->default(0); // Total number of items in the sale
-            $table->decimal('total_price', 10, 2); // Total price of all items
+            $table->unsignedBigInteger('customer_id'); 
+            $table->unsignedBigInteger('user_id')->nullable(); 
+            $table->integer('total_quantity')->default(0); 
+            $table->decimal('total_price', 10, 2); 
             $table->enum('order_status', ['pending', 'completed', 'cancelled'])->default('pending');
             $table->enum('payment_status', ['paid', 'pending'])->default('pending');
             $table->timestamps();
 
             $table->foreign('customer_id')->references('id')->on('customers')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null'); 
         });
     }
 

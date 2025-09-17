@@ -46,11 +46,11 @@
                                 <label for="role">Role</label>
                                 <select class="form-control" name="role">
                                     @if(auth()->user()->role === 'admin')
-                                    <option value="employer" selected>Employee</option>
+                                    <option value="employee" selected>Employee</option>
                                     <option value="manager">Manager</option>
                                     <option value="admin">Admin</option>
                                     @elseif(auth()->user()->role === 'manager')
-                                    <option value="employer" selected>Employee</option>
+                                    <option value="employee" selected>Employee</option>
                                     @endif
                                 </select>
                             </div>
