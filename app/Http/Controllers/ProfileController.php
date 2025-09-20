@@ -12,7 +12,7 @@ class ProfileController extends Controller
     public function edit()
     {
         $user = Auth::user();
-        return view('profile', compact('user')); 
+        return view('profile', compact('user'));
     }
 
     public function update(Request $request)
@@ -23,22 +23,35 @@ class ProfileController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
             'password' => [
-                'nullable',            
+                'nullable',
                 'string',
-                'confirmed',            
+                'confirmed',
                 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,16}$/'
             ],
         ]);
 
-        $user->name = $request->name;
-        $user->phone = $request->phone;
+        try {
+            $user->name = $request->name;
+            $user->phone = $request->phone;
 
-        if ($request->filled('password')) {
-            $user->password = Hash::make($request->password);
+            if ($request->filled('password')) {
+                $user->password = Hash::make($request->password);
+            }
+
+            /** @var \App\Models\User $user */
+            $user->save();
+
+            return redirect()->route('profile')->with('success', 'Profile updated successfully.');
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->errorInfo[1] == 1062) { 
+                if (str_contains($e->getMessage(), 'users_email_unique')) {
+                    return redirect()->back()->with('error', 'This email is already taken.');
+                }
+                if (str_contains($e->getMessage(), 'users_phone_unique')) {
+                    return redirect()->back()->with('error', 'This phone number is already taken.');
+                }
+            }
+            return redirect()->back()->with('error', 'We couldn’t update your profile. Please try again.');
         }
-        /** @var \App\Models\User $user */
-        $user->save();
-
-        return redirect()->route('profile')->with('success', 'Profile updated successfully.');
     }
 }
