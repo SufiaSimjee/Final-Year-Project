@@ -40,7 +40,7 @@
                                     <option value="manager" {{ $employee->role === 'manager' ? 'selected' : '' }}>Manager</option>
                                     <option value="employee" {{ $employee->role === 'employee' ? 'selected' : '' }}>Employee</option>
                                 </select>
-                                <button type="submit" class="btn btn-sm btn-warning">Update</button>
+                                <button type="submit" class="btn btn-sm btn-warning"> <i class="fas fa-edit"></i></button>
                             </form>
                             @else
                             {{ ucfirst($employee->role) }}

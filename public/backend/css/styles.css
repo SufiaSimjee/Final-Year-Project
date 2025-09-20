@@ -10225,3 +10225,13 @@ body {
 .sb-sidenav-light .sb-sidenav-footer {
   background-color: #e9ecef;
 }
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    margin: 0 3px;
+    padding: 5px 8px;
+    cursor: pointer;
+    background: #f8f9fa;
+    color: #333 ;
+    border-radius: 10px;
+    
+}
