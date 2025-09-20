@@ -74,6 +74,12 @@ Route::middleware(['auth', 'role.admin-manager'])->group(function () {
         ->name('admin.delete-employee');
 });
 
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::post('/employee/{id}/update-role', [RegisteredUserController::class, 'updateRole'])
+        ->name('employee.updateRole');
+});
+
+
 // Password Reset 
 Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');

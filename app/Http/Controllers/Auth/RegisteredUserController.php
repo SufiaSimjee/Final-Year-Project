@@ -74,6 +74,25 @@ class RegisteredUserController extends Controller
         return redirect()->route('auth.admin-list-employee')->with('success', 'Employee deleted successfully.');
     }
 
+     // Update employee role only
+    public function updateRole(Request $request, $id)
+    {
+        // Only admin can update roles
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Unauthorized.');
+        }
+
+        $request->validate([
+            'role' => 'required|in:admin,manager,employee',
+        ]);
+
+        $employee = User::findOrFail($id);
+        $employee->role = $request->role;
+        $employee->save();
+
+        return redirect()->back()->with('success', 'Employee role updated successfully.');
+    }
+
     // using postman to add new admin
     public function store(Request $request)
     {
