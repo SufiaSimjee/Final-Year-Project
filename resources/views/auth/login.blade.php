@@ -25,13 +25,11 @@
                     @csrf
 
                     <div class="form-group">
-                        <label for="email">Email</label>
                         <input type="email" class="form-control rounded" name="email" id="email" placeholder="Enter email" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" class="form-control  rounded" name="password" id="password" placeholder="Password" required>
+                        <input type="password" class="form-control rounded" name="password" id="password" placeholder="Password" required>
                     </div>
 
                     <div class="form-group d-flex justify-content-between align-items-center">

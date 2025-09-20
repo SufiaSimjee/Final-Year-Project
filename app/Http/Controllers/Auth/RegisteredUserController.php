@@ -28,12 +28,10 @@ class RegisteredUserController extends Controller
                 'required',
                 'string',
                 'confirmed',
-                'min:8',
-                'max:16',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}$/'
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,16}$/'
             ],
         ], [
-            'password.regex' => 'Password must be 8-16 characters long and include at least one uppercase and one lowercase letter.',
+            'password.regex' => 'Password must be 8–16 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character',
         ]);
 
         $user = User::create([
@@ -87,12 +85,10 @@ class RegisteredUserController extends Controller
                 'required',
                 'string',
                 'confirmed',
-                'min:8',
-                'max:16',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}$/'
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,16}$/'
             ],
         ], [
-            'password.regex' => 'Password must be 8-16 characters long and include at least one uppercase and one lowercase letter.',
+            'password.regex' => 'Password must be 8–16 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character',
         ]);
 
         $user = User::create([

@@ -25,10 +25,8 @@ class ProfileController extends Controller
             'password' => [
                 'nullable',            
                 'string',
-                'confirmed',           
-                'min:8',
-                'max:16',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z]).{8,16}$/'
+                'confirmed',            
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,16}$/'
             ],
         ]);
 

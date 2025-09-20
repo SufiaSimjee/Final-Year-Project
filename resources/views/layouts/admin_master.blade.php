@@ -58,17 +58,17 @@ Products
                         </a>
                         <div class="sb-sidenav-menu-heading">Interface</div>
 
-                        {{-- Employee Section: Only for Admin or Manager --}}
+                        {{-- User Section: Only for Admin or Manager --}}
                         @if(in_array(auth()->user()->role, ['admin', 'manager']))
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEmployee" aria-expanded="false">
-                            <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
-                            Employee
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUser" aria-expanded="false">
+                            <div class="sb-nav-link-icon"><i class="fas fa-address-card"></i></div>
+                            User
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                         </a>
-                        <div class="collapse" id="collapseEmployee" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                        <div class="collapse" id="collapseUser" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('admin.create-employee') }}">New Employee</a>
-                                <a class="nav-link" href="{{ route('admin.list-employee') }}">Employees List</a>
+                                <a class="nav-link" href="{{ route('admin.create-employee') }}">New User</a>
+                                <a class="nav-link" href="{{ route('admin.list-employee') }}">User List</a>
                             </nav>
                         </div>
                         @endif
@@ -105,12 +105,12 @@ Products
                         </div>
 
                         <!-- Product -->
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts" aria-expanded="false" aria-controls="collapseProducts">
+                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInventory" aria-expanded="false" aria-controls="collapseProducts">
                             <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
-                            Products
+                            Inventory
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                         </a>
-                        <div class="collapse" id="collapseProducts" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
+                        <div class="collapse" id="collapseInventory" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('add.product') }}">New Product</a>
                                 <a class="nav-link" href="{{ route('all.product') }}">Stock Report</a>
