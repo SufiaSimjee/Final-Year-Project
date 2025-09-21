@@ -1,4 +1,4 @@
-<div class="card shadow-sm mb-4">
+<div class="card shadow-sm mb-4 rounded">
     <div class="card-header bg-info text-white">
         Monthly Purchases Spend
     </div>

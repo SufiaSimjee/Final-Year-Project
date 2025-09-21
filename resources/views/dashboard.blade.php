@@ -2,10 +2,10 @@
 
 @section('content')
 <main>
-    <div class="container-fluid mb-3">
+    <div class="container-fluid mb-3 ">
 
         {{-- Welcome --}}
-        <h1 class="mt-3 mb-4">Welcome {{ Auth::user()->name }}</h1>
+        <h1 class=" mb-4 mt-3">Welcome {{ Auth::user()->name }}</h1>
 
         {{-- Summary Cards --}}
         @include('admin.dashboard.summary_cards_row1')

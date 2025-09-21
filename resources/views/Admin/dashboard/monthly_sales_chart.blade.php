@@ -1,4 +1,4 @@
-<div class="card shadow-sm mb-4">
+<div class="card shadow-sm mb-4 rounded">
     <div class="card-header bg-success text-white">
         Monthly Sales Revenue
     </div>

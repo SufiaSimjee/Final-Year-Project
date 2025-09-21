@@ -1,28 +1,45 @@
-<div class="row">
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-warning text-white mb-4">
-            <div class="card-body">Total Brands</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <div class="small text-white">{{ $totalBrands ?? 0 }}</div>
-                <div class="small text-white"><i class="fas fa-cogs"></i></div>
+<div class="row g-4">
+    <!-- Total Brands -->
+    <div class="col-xl-3 col-md-6 col-sm-12">
+        <div class="card bg-warning bg-gradient text-white rounded-3 shadow-sm mb-4">
+            <div class="card-body d-flex align-items-center justify-content-between p-3">
+                <div>
+                    <div class="fw-semibold fs-6">Total Brands</div>
+                    <div class="fw-bold fs-3">{{ $totalBrands ?? 0 }}</div>
+                </div>
+                <div class="d-flex align-items-center justify-content-center rounded-circle bg-white bg-opacity-25 p-3">
+                    <i class="fas fa-cogs fs-4 text-white"></i>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-danger text-white mb-4">
-            <div class="card-body">Total Suppliers</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <div class="small text-white">{{ $totalSuppliers ?? 0 }}</div>
-                <div class="small text-white"><i class="fas fa-truck"></i></div>
+
+    <!-- Total Suppliers -->
+    <div class="col-xl-3 col-md-6 col-sm-12">
+        <div class="card bg-danger bg-gradient text-white rounded-3 shadow-sm mb-4">
+            <div class="card-body d-flex align-items-center justify-content-between p-3">
+                <div>
+                    <div class="fw-semibold fs-6">Total Suppliers</div>
+                    <div class="fw-bold fs-3">{{ $totalSuppliers ?? 0 }}</div>
+                </div>
+                <div class="d-flex align-items-center justify-content-center rounded-circle bg-white bg-opacity-25 p-3">
+                    <i class="fas fa-truck fs-4 text-white"></i>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-secondary text-white mb-4">
-            <div class="card-body">Total Customers</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <div class="small text-white">{{ $totalCustomers ?? 0 }}</div>
-                <div class="small text-white"><i class="fas fa-users"></i></div>
+
+    <!-- Total Customers -->
+    <div class="col-xl-3 col-md-6 col-sm-12">
+        <div class="card bg-secondary bg-gradient text-white rounded-3 shadow-sm mb-4">
+            <div class="card-body d-flex align-items-center justify-content-between p-3">
+                <div>
+                    <div class="fw-semibold fs-6">Total Customers</div>
+                    <div class="fw-bold fs-3">{{ $totalCustomers ?? 0 }}</div>
+                </div>
+                <div class="d-flex align-items-center justify-content-center rounded-circle bg-white bg-opacity-25 p-3">
+                    <i class="fas fa-users fs-4 text-white"></i>
+                </div>
             </div>
         </div>
     </div>

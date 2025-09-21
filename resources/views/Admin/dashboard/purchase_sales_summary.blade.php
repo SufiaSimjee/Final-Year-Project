@@ -1,11 +1,11 @@
-<div class="card mb-3 bg-light">
-    <div class="card-body p-2">
+<div class="card mb-3 bg-light shadow-sm border">
+    <div class="card-body p-3">
         <h5 class="text-primary fw-bold text-center mb-3">Purchase & Sales Summary</h5>
 
-        <ul class="list-group list-group-flush" style="max-height:300px; overflow-y:auto;">
+        <ul class="list-group list-group-flush table-hover overflow-auto" style="max-height:300px;">
 
             <!-- Most Purchased -->
-            <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+            <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2">
                 <div>
                     <strong>Most Purchased from Supplier</strong><br>
                     <small class="badge bg-success">
@@ -20,7 +20,7 @@
             </li>
 
             <!-- Least Purchased -->
-            <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+            <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2">
                 <div>
                     <strong>Least Purchased from Supplier</strong><br>
                     <small class="badge bg-danger">
@@ -35,7 +35,7 @@
             </li>
 
             <!-- Most Sold -->
-            <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+            <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2">
                 <div>
                     <strong>Most Sold to Customer</strong><br>
                     <small class="badge bg-primary">{{ $mostSoldProduct->total_sold ?? 0 }} qty</small>
@@ -50,7 +50,7 @@
             </li>
 
             <!-- Least Sold -->
-            <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+            <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2">
                 <div>
                     <strong>Least Sold to Customer</strong><br>
                     <small class="badge bg-warning">{{ $leastSoldProduct->total_sold ?? 0 }} qty</small>

@@ -1,7 +1,7 @@
 @extends('layouts.admin_master')
 
 @section('content')
-<div class="card mb-4 shadow-sm m-5">
+<div class="card shadow-sm m-xl-5 m-2">
     <div class="card-header bg-light fw-bold">
         <i class="fas fa-address-card me-2"></i> User List
     </div>
