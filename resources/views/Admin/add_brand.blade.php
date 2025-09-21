@@ -4,30 +4,39 @@
 <main>
     <div class="container mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-7">
+            <div class="col-lg-6">
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                    <div class="card-header">
-                        <h1 class="text-center font-weight-light my-4"><b>Add New Brand</b></h1>
+                    
+                    <!-- Card Header -->
+                    <div class="card-header text-center bg-light">
+                        <h1 class="my-4">Add New Brand</h1>
                     </div>
+
+                    <!-- Card Body -->
                     <div class="card-body">
-                        <x-alert-errors />
+                        <!-- Display Validation Errors -->
+                        <x-alert-errors class="mb-4" />
+
+                        <!-- Brand Form -->
                         <form method="POST" action="{{ route('insert.brand') }}">
                             @csrf
-                            <div>
 
-                                <div class="form-group">
-                                    <label for="name">Brand Name</label>
-                                    <input class="form-control py-4" name="name" type="text" placeholder="Enter brand name" required />
-                                </div>
-
-
-                                <div class="form-group">
-                                    <label for="description">Description</label>
-                                    <textarea class="form-control py-4" name="description" placeholder="Enter description" rows="3"></textarea>
-                                </div>
-
+                            <!-- Brand Name -->
+                            <div class="mb-3">
+                                <label for="brandName" class="form-label ">Brand Name</label>
+                                <input type="text" class="form-control " id="brandName" name="name" placeholder="Enter brand name" required>
                             </div>
-                            <button class="btn btn-primary btn-block" type="submit">Add Brand</button>
+
+                            <!-- Brand Description -->
+                            <div class="mb-3">
+                                <label for="brandDescription" class="form-label ">Description</label>
+                                <textarea class="form-control" id="brandDescription" name="description" placeholder="Enter description" rows="3"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill ">
+                                Add Brand
+                            </button>
                         </form>
                     </div>
                 </div>

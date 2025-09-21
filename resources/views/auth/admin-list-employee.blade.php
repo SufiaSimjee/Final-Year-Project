@@ -115,22 +115,34 @@
         buttons: [{
                 extend: 'copyHtml5',
                 text: '<i class="fa fa-copy"></i> Copy',
-                className: 'btn btn-sm btn-secondary me-1'
+                className: 'btn btn-sm btn-secondary me-1',
+                exportOptions: {
+                columns: ':not(:last-child)' 
+            }
             },
             {
                 extend: 'excelHtml5',
                 className: 'btn btn-sm btn-success me-1',
-                text: '<i class="fa fa-file-excel"></i> Excel'
+                text: '<i class="fa fa-file-excel"></i> Excel',
+                exportOptions: {
+                columns: ':not(:last-child)' 
+            }
             },
             {
                 extend: 'pdfHtml5',
                 text: '<i class="fa fa-file-pdf"></i> PDF',
-                className: 'btn btn-sm btn-danger me-1'
+                className: 'btn btn-sm btn-danger me-1',
+                exportOptions: {
+                columns: ':not(:last-child)' 
+            }
             },
             {
                 extend: 'colvis',
                 className: 'btn btn-sm btn-dark',
-                text: '<i class="fa fa-eye"></i> Columns'
+                text: '<i class="fa fa-eye"></i> Columns',
+                exportOptions: {
+                columns: ':not(:last-child)' 
+            }
             }
         ]
     });

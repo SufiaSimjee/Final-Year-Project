@@ -3,39 +3,40 @@
 @section('content')
 
 <main>
-    <div class="container">
+    <div class="container mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-7">
+            <div class="col-lg-6">
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                    <div class="card-header">
-                        <h1 class="text-center font-weight-light my-4"><b>Add New Category</b></h1>
+                    <!-- Card Header -->
+                    <div class="card-header text-center bg-light">
+                        <h1 class="my-4">Add New Category</h1>
                     </div>
+
+                    <!-- Card Body -->
                     <div class="card-body">
-                        <x-alert-errors />
+                        <!-- Display Validation Errors -->
+                        <x-alert-errors class="mb-4" />
+
+                        <!-- Category Form -->
                         <form method="POST" action="{{ route('insert.category') }}">
                             @csrf
-                            <div>
-                                <!-- Category Name Field -->
 
-                                <div class="form-group">
-                                    <label class="small mb-1" for="inputCategoryName">Category Name</label>
-                                    <input class="form-control py-4" name="name" type="text" placeholder="Enter category name" required />
-                                </div>
+                            <!-- Category Name -->
+                            <div class="mb-3">
+                                <label for="inputCategoryName" class="form-label ">Category Name</label>
+                                <input type="text" class="form-control " id="inputCategoryName" name="name" placeholder="Enter category name" required>
+                            </div>
 
-
-                                <!-- Category Description Field -->
-
-                                <div class="form-group">
-                                    <label class="small mb-1" for="inputCategoryDescription">Description</label>
-                                    <textarea class="form-control py-4" name="description" placeholder="Enter description" rows="3"></textarea>
-                                </div>
-
+                            <!-- Category Description -->
+                            <div class="mb-3">
+                                <label for="inputCategoryDescription" class="form-label">Description</label>
+                                <textarea class="form-control " id="inputCategoryDescription" name="description" placeholder="Enter description" rows="3"></textarea>
                             </div>
 
                             <!-- Submit Button -->
-                            <div class="form-group mt-4 mb-0">
-                                <button class="btn btn-primary btn-block">Submit</button>
-                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill">
+                                Submit
+                            </button>
                         </form>
                     </div>
                 </div>
