@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="card mb-4 shadow-sm m-5">
-    <div class="card-header bg-white">
+    <div class="card-header bg-light fw-bold">
         <i class="fas fa-address-card me-2"></i> User List
     </div>
     <div class="card-body">
@@ -106,36 +106,30 @@
 <script>
     $('#employeeTable').DataTable({
         columnDefs: [{
-            bSortable: false,
+            orderable: false,
             targets: [4, 5]
         }],
-        dom: 'lBfrtip',
+        dom: "<'row mb-3'<'col-md-4 d-flex align-items-center'l><'col-md-4 d-flex justify-content-center mb-2 mb-md-0'B><'col-md-4 d-flex justify-content-end'f>>" +
+            "<'row'<'col-12'tr>>" +
+            "<'row mt-3'<'col-md-5'i><'col-md-7 d-flex justify-content-end'p>>",
         buttons: [{
                 extend: 'copyHtml5',
                 text: '<i class="fa fa-copy"></i> Copy',
-                 className: 'btn btn-sm btn-secondary me-1',
-                exportOptions: {
-                    columns: [0, 1, 2, 3]
-                }
+                className: 'btn btn-sm btn-secondary me-1'
             },
             {
                 extend: 'excelHtml5',
-                 className: 'btn btn-sm btn-success me-1',
-                text: '<i class="fa fa-file-excel"></i> Excel',
-                exportOptions: {
-                    columns: [0, 1, 2, 3]
-                }
+                className: 'btn btn-sm btn-success me-1',
+                text: '<i class="fa fa-file-excel"></i> Excel'
             },
             {
                 extend: 'pdfHtml5',
                 text: '<i class="fa fa-file-pdf"></i> PDF',
-                className: 'btn btn-sm btn-danger me-1',
-                exportOptions: {
-                    columns: [0, 1, 2, 3]
-                }
+                className: 'btn btn-sm btn-danger me-1'
             },
             {
                 extend: 'colvis',
+                className: 'btn btn-sm btn-dark',
                 text: '<i class="fa fa-eye"></i> Columns'
             }
         ]

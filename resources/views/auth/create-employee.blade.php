@@ -8,7 +8,7 @@
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
 
                     <!-- Card Header -->
-                    <div class="card-header bg-white">
+                    <div class="card-header bg-light">
                         <h1 class="text-center my-4">Add New User</h1>
                     </div>
 
