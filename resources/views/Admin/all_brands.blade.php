@@ -41,7 +41,7 @@
                         <td>
                             <!-- View Products -->
                             <a href="{{ route('brands.products', $brand->id) }}" class="btn btn-sm btn-info me-1">
-                                <i class="fas fa-boxes me-1"></i> View Products
+                                <i class="fas fa-box-open me-1"></i> View Products
                             </a>
 
                             <!-- Edit -->

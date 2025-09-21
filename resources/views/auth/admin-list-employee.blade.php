@@ -59,7 +59,7 @@
                                     <option value="employee" {{ $employee->role === 'employee' ? 'selected' : '' }}>Employee</option>
                                 </select>
                                 <button type="submit" class="btn btn-sm btn-warning">
-                                    <i class="fas fa-edit"></i>
+                                    <i class="fas fa-edit"></i> 
                                 </button>
                             </form>
                             @else
@@ -68,7 +68,7 @@
                         </td>
                         <td>
                             <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $employee->id }}">
-                                <i class="fas fa-trash-alt"></i>
+                                <i class="fas fa-trash-alt"></i> Delete
                             </button>
 
                             <div class="modal fade" id="deleteModal{{ $employee->id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ $employee->id }}" aria-hidden="true">
