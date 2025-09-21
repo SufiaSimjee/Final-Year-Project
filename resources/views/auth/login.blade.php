@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,10 +11,10 @@
 
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-light bg-white shadow-sm mb-5">
-    <div class="container">
-      <span class="navbar-brand mb-0 h4 fw-bold">Zaw Min Mobile</span>
-    </div>
+  <nav class="navbar navbar-dark bg-dark shadow-sm mb-5">
+    <a class="navbar-brand ps-5">
+      Zaw Min Mobile
+    </a>
   </nav>
 
   <div class="container d-flex justify-content-center align-items-center flex-grow-1">
@@ -22,7 +23,7 @@
 
         <h3 class="text-center fw-bold mb-4">Login</h3>
 
-        <x-auth-validation-errors class="mb-3 text-danger" :errors="$errors" />
+        <x-auth-validation-errors />
 
         <form method="POST" action="{{ route('login') }}">
           @csrf
@@ -75,4 +76,5 @@
   </script>
 
 </body>
+
 </html>

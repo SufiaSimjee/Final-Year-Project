@@ -71,7 +71,7 @@ class RegisteredUserController extends Controller
         $employee = User::findOrFail($id);
         $employee->delete();
 
-        return redirect()->route('auth.admin-list-employee')->with('success', 'Employee deleted successfully.');
+        return redirect()->route('admin.list-employee')->with('success', 'Employee deleted successfully.');
     }
 
      // Update employee role only
