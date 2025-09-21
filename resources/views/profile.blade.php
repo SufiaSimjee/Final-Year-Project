@@ -9,7 +9,7 @@
                     
                     <!-- Card Header -->
                     <div class="card-header text-center bg-light">
-                        <h1 class="fw-bold my-4">My Profile</h1>
+                        <h1 class="my-4">My Profile</h1>
                     </div>
 
                     <!-- Card Body -->
@@ -26,7 +26,7 @@
                             <!-- Name -->
                             <div class="mb-3">
                                 <label for="name" class="form-label">Name</label>
-                                <input class="form-control py-3" id="name" name="name" type="text" 
+                                <input class="form-control" id="name" name="name" type="text" 
                                        value="{{ auth()->user()->name }}" required>
                             </div>
 
@@ -35,14 +35,14 @@
                                 <label for="email" class="form-label">
                                     Email <small class="text-muted">(cannot be changed)</small>
                                 </label>
-                                <input class="form-control py-3" id="email" type="email" 
+                                <input class="form-control " id="email" type="email" 
                                        value="{{ auth()->user()->email }}" readonly>
                             </div>
 
                             <!-- Phone -->
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Phone</label>
-                                <input class="form-control py-3" id="phone" name="phone" type="text" 
+                                <input class="form-control " id="phone" name="phone" type="text" 
                                        value="{{ auth()->user()->phone }}" required>
                             </div>
 

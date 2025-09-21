@@ -86,9 +86,6 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/brands/{id}', [BrandController::class, 'update'])->name('brands.update');
     Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
 
-    //--------------------------------- Privacy policy -------------------------------------
-    Route::get('/privacy-policy', [DashboardController::class, 'privacyPolicy'])->name('privacy_policy');
-
     // -------------------------------- Chart Data endpoints ---------------------------------
     Route::get('/dashboard/monthly-revenue', [DashboardController::class, 'getMonthlyRevenue']);
     Route::get('/dashboard/monthly-spend', [DashboardController::class, 'getMonthlySpend']);

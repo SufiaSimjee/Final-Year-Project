@@ -9,7 +9,7 @@
 
                     <!-- Card Header -->
                     <div class="card-header bg-white">
-                        <h1 class="text-center fw-bold my-4">Add New User</h1>
+                        <h1 class="text-center my-4">Add New User</h1>
                     </div>
 
                     <!-- Card Body -->
@@ -24,21 +24,21 @@
                             <!-- Full Name -->
                             <div class="mb-3">
                                 <label for="name" class="form-label">Full Name</label>
-                                <input class="form-control py-3" id="name" name="name" type="text" 
+                                <input class="form-control " id="name" name="name" type="text" 
                                        placeholder="Enter full name" value="{{ old('name') }}" required>
                             </div>
 
                             <!-- Email -->
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email Address</label>
-                                <input class="form-control py-3" id="email" name="email" type="email" 
+                                <input class="form-control " id="email" name="email" type="email" 
                                        placeholder="Enter email address" value="{{ old('email') }}" required>
                             </div>
 
                             <!-- Phone -->
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Phone Number</label>
-                                <input class="form-control py-3" id="phone" name="phone" type="text" 
+                                <input class="form-control" id="phone" name="phone" type="text" 
                                        placeholder="Enter phone number" value="{{ old('phone') }}" required>
                             </div>
 

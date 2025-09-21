@@ -163,17 +163,6 @@
         <!-- Main Content -->
         <div id="layoutSidenav_content">
             @yield('content')
-
-            <footer class="py-4 bg-light mt-auto">
-                <div class="container-fluid">
-                    <div class="d-flex align-items-center justify-content-between small">
-                        <div class="text-muted">Copyright &copy; Zaw Min Mobile</div>
-                        <div>
-                            <a href="{{ route('privacy_policy') }}">Privacy Policy</a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
         </div>
     </div>
 
