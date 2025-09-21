@@ -1,30 +1,32 @@
 @extends('layouts.admin_master')
 
 @section('content')
-<div class="card mb-4">
-    <div class="card-header">
-        <i class="fas fa-address-card me-1"></i> User List
+<div class="card mb-4 shadow-sm m-5">
+    <div class="card-header bg-white">
+        <i class="fas fa-address-card me-2"></i> User List
     </div>
     <div class="card-body">
+
+        {{-- Alert --}}
+        @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show rounded  mb-3 d-flex align-items-center">
+            <i class="fas fa-check-circle me-2"></i>
+            <div>{{ session('success') }}</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        @endif
+
+        @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show rounded mb-3 d-flex align-items-center">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            <div>{{ session('error') }}</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        @endif
+
         <div class="table-responsive">
-
-            {{-- Success / Danger Alert just below table and above DataTable buttons --}}
-            @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            @endif
-
-            @if(session('error'))
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                {{ session('error') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            @endif
-
             <table class="table table-bordered table-hover" id="employeeTable" width="100%" cellspacing="0">
-                <thead>
+                <thead class="table-light">
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
@@ -65,12 +67,10 @@
                             @endif
                         </td>
                         <td>
-                            <!-- Delete Button triggers modal -->
                             <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $employee->id }}">
-                                <i class="fas fa-trash-alt"></i> Delete
+                                <i class="fas fa-trash-alt"></i>
                             </button>
 
-                            <!-- Delete Confirmation Modal -->
                             <div class="modal fade" id="deleteModal{{ $employee->id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ $employee->id }}" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered">
                                     <div class="modal-content">
@@ -92,7 +92,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- End Modal -->
                         </td>
                     </tr>
                     @endforeach
@@ -106,21 +105,40 @@
 @section('script')
 <script>
     $('#employeeTable').DataTable({
-        columnDefs: [{ bSortable: false, targets: [4,5] }],
+        columnDefs: [{
+            bSortable: false,
+            targets: [4, 5]
+        }],
         dom: 'lBfrtip',
-        buttons: [
-            { extend: 'copyHtml5', text: '<i class="fa fa-copy"></i> Copy', exportOptions: { columns: [0,1,2,3], stripHtml: true } },
-            { extend: 'excelHtml5', text: '<i class="fa fa-file-excel"></i> Excel', exportOptions: { columns: [0,1,2,3], stripHtml: true } },
-            { extend: 'pdfHtml5', text: '<i class="fa fa-file-pdf"></i> PDF', exportOptions: { columns: [0,1,2,3], stripHtml: true } },
-            { extend: 'colvis', text: '<i class="fa fa-eye"></i> Columns' }
-        ],
-        initComplete: function() {
-            var $searchInput = $('#employeeTable_filter input');
-            $searchInput.addClass('form-control form-control-sm');
-            $searchInput.attr('placeholder','Search users...');
-            $searchInput.css('width','auto');
-            $('.dt-buttons').addClass('mb-3');
-        }
+        buttons: [{
+                extend: 'copyHtml5',
+                text: '<i class="fa fa-copy"></i> Copy',
+                 className: 'btn btn-sm btn-secondary me-1',
+                exportOptions: {
+                    columns: [0, 1, 2, 3]
+                }
+            },
+            {
+                extend: 'excelHtml5',
+                 className: 'btn btn-sm btn-success me-1',
+                text: '<i class="fa fa-file-excel"></i> Excel',
+                exportOptions: {
+                    columns: [0, 1, 2, 3]
+                }
+            },
+            {
+                extend: 'pdfHtml5',
+                text: '<i class="fa fa-file-pdf"></i> PDF',
+                className: 'btn btn-sm btn-danger me-1',
+                exportOptions: {
+                    columns: [0, 1, 2, 3]
+                }
+            },
+            {
+                extend: 'colvis',
+                text: '<i class="fa fa-eye"></i> Columns'
+            }
+        ]
     });
 </script>
 @endsection
