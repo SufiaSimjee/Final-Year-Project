@@ -1,9 +1,13 @@
 <x-guest-layout>
-    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-        <div class="card shadow-sm rounded-lg w-100 my-3" style="max-width: 450px;">
-            <div class="card-body p-4">
-                <h2 class="card-title text-center mb-4">Forgot Password</h2>
+    <!-- Forgot Password Card -->
+    <div class="container d-flex justify-content-center align-items-center flex-grow-1" style="min-height: 80vh;">
+        <div class="card shadow-lg border-0 rounded-4 w-100" style="max-width: 500px;">
+            <div class="card-body p-4 p-md-5">
 
+                <!-- Title -->
+                <h3 class="text-center fw-bold mb-4">Forgot Password</h3>
+
+                <!-- Description -->
                 <p class="text-muted text-center mb-4">
                     Forgot your password? No problem. Just enter your email and we will send a password reset link.
                 </p>
@@ -26,27 +30,33 @@
                 </div>
                 @endif
 
+                <!-- Form -->
                 <form method="POST" action="{{ route('password.email') }}">
                     @csrf
 
                     <!-- Email Address -->
-                    <div class="form-group mb-3">
-                        <label for="email" class="sr-only">Email</label>
-                        <input id="email" type="email" name="email" placeholder="Email" required
-                            class="form-control form-control rounded" value="{{ old('email') }}">
+                    <div class="mb-4 input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input id="email" type="email" name="email" placeholder="Enter your email" required
+                            class="form-control">
                     </div>
 
                     <!-- Submit Button -->
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-primary btn-block btn rounded">
+                    <div class="d-grid mb-4">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2">
                             Send Password Reset Link
                         </button>
                     </div>
 
-                    <p class="text-center mt-3">
-                        <a href="{{ route('login') }}">Back to Login</a>
-                    </p>
                 </form>
+
+                <!-- Back to Login -->
+                <p class="text-center mb-0">
+                    <a href="{{ route('login') }}" class="text-primary text-decoration-none">
+                        ← Back to Login
+                    </a>
+                </p>
+
             </div>
         </div>
     </div>
