@@ -128,7 +128,7 @@
                         <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCustomer"
                             aria-expanded="false">
                             <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
-                            Customers
+                            Customer Order
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                         </a>
                         <div class="collapse" id="collapseCustomer" data-bs-parent="#sidenavAccordion">
