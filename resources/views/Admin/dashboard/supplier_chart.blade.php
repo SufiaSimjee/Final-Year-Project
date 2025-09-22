@@ -1,6 +1,6 @@
 <div class="card shadow-sm mb-4 rounded">
     <div class="card-header bg-dark text-white">
-        Top Suppliers by Products Imported
+        Top Suppliers This Month
     </div>
     <div class="card-body">
         <canvas id="suppliersChart"></canvas>
@@ -18,17 +18,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 data: {
                     labels: Object.keys(data),
                     datasets: [{
-                        label: 'Total Imported',
+                        label: 'Total Products Imported',
                         data: Object.values(data),
                         backgroundColor: [
-                            'rgba(0, 0, 0, 1)',
-                            'rgba(54, 162, 235, 0.7)',
-                            'rgba(255, 206, 86, 0.7)',
-                            'rgba(75, 192, 192, 0.7)',
-                            'rgba(153, 102, 255, 0.7)',
-                            'rgba(255, 159, 64, 0.7)'
+                            'rgba(255, 99, 132, 0.7)',   
+                            'rgba(54, 162, 235, 0.7)',  
+                            'rgba(255, 206, 86, 0.7)',   
+                            'rgba(75, 192, 192, 0.7)',   
+                            'rgba(153, 102, 255, 0.7)',  
+                            'rgba(255, 159, 64, 0.7)',   
+                            'rgba(255, 0, 255, 0.7)',    
+                            'rgba(0, 255, 255, 0.7)'     
                         ],
-                        borderColor: '#333',
+                        borderColor: '#fff',
                         borderWidth: 1
                     }]
                 },
