@@ -67,17 +67,17 @@
                                                     <input type="number" name="products[0][price]" class="form-control" placeholder="Unit Price" min="0" step="0.01" required>
                                                 </div>
                                                 <div class="col-md-2 d-flex align-items-center">
-                                                    <button type="button" class="btn btn-outline-danger btn-sm remove-product">Remove</button>
+                                                    <button type="button" class="btn btn-danger btn-sm remove-product"><i class="fas fa-trash-alt"></i></button>
                                                 </div>
                                             </div>
                                         </div>
                                         <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="add-product">
-                                            + Add Another Product
+                                            + Add More Product
                                         </button>
                                     </div>
 
                                     <div class="text-end">
-                                        <button type="submit" class="btn btn-primary w-100">Submit Purchase Order</button>
+                                        <button type="submit" class="btn btn-primary w-100"> <i class="fas fa-cart-plus me-1"></i> Submit Purchase Order</button>
                                     </div>
                                 </form>
                             </div>

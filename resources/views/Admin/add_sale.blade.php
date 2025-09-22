@@ -76,7 +76,7 @@
                                                     <input type="number" name="products[0][quantity]" class="form-control" placeholder="Quantity" min="1" required>
                                                 </div>
                                                 <div class="col-md-2 d-flex align-items-center">
-                                                    <button type="button" class="btn btn-outline-danger btn-sm remove-product"><i class="fas fa-trash-alt"></i></button>
+                                                    <button type="button" class="btn btn-danger btn-sm remove-product"><i class="fas fa-trash-alt"></i></button>
                                                 </div>
                                             </div>
                                         </div>
