@@ -4,14 +4,20 @@
 <main>
     <div class="container mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-10">
+            <div class="col-lg-8">
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                    <div class="card-header">
-                        <h1 class="text-center font-weight-light my-4"><b>Edit Product</b></h1>
-                    </div>
-                    <div class="card-body">
-                        <x-alert-errors />
 
+                    <!-- Card Header -->
+                    <div class="card-header text-center bg-light">
+                        <h1 class="my-4"><b>Edit Product</b></h1>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+                        <!-- Display Validation Errors -->
+                        <x-alert-errors class="mb-4" />
+
+                        <!-- Edit Product Form -->
                         <form method="POST" action="{{ route('update.product', $product->id) }}" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
@@ -19,19 +25,19 @@
                             <div class="row">
                                 <!-- Left Column -->
                                 <div class="col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="product_code">Product Code</label>
-                                        <input type="text" class="form-control py-3" name="product_code" value="{{ old('product_code', $product->product_code) }}" required>
+                                    <div class="mb-3">
+                                        <label for="productCode" class="form-label">Product Code</label>
+                                        <input type="text" class="form-control" id="productCode" name="product_code" value="{{ old('product_code', $product->product_code) }}" required>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="name">Product Name</label>
-                                        <input type="text" class="form-control py-3" name="name" value="{{ old('name', $product->name) }}" required>
+                                    <div class="mb-3">
+                                        <label for="productName" class="form-label">Product Name</label>
+                                        <input type="text" class="form-control" id="productName" name="name" value="{{ old('name', $product->name) }}" required>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="category_id">Category</label>
-                                        <select class="form-control" name="category_id" required>
+                                    <div class="mb-3">
+                                        <label for="category_id" class="form-label">Category</label>
+                                        <select class="form-select" name="category_id" required>
                                             <option value="">Select Category</option>
                                             @foreach($categories as $category)
                                             <option value="{{ $category->id }}" {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
@@ -41,9 +47,9 @@
                                         </select>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="brand_id">Brand</label>
-                                        <select class="form-control" name="brand_id" required>
+                                    <div class="mb-3">
+                                        <label for="brand_id" class="form-label">Brand</label>
+                                        <select class="form-select" name="brand_id" required>
                                             <option value="">Select Brand</option>
                                             @foreach($brands as $brand)
                                             <option value="{{ $brand->id }}" {{ old('brand_id', $product->brand_id) == $brand->id ? 'selected' : '' }}>
@@ -53,46 +59,46 @@
                                         </select>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="stock_quantity">Stock Quantity</label>
-                                        <input type="number" class="form-control py-3" name="stock_quantity" value="{{ old('stock_quantity', $product->stock_quantity) }}" required>
+                                    <div class="mb-3">
+                                        <label for="stockQuantity" class="form-label">Stock Quantity</label>
+                                        <input type="number" class="form-control" id="stockQuantity" name="stock_quantity" value="{{ old('stock_quantity', $product->stock_quantity) }}" required>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="sale_price">Sale Price</label>
-                                        <input type="number" step="0.01" class="form-control py-3" name="sale_price" value="{{ old('sale_price', $product->sale_price) }}" required>
+                                    <div class="mb-3">
+                                        <label for="salePrice" class="form-label">Sale Price</label>
+                                        <input type="number" step="0.01" class="form-control" id="salePrice" name="sale_price" value="{{ old('sale_price', $product->sale_price) }}" required>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="warranty_period">Warranty Period (months)</label>
-                                        <input type="number" class="form-control py-3" name="warranty_period" value="{{ old('warranty_period', $product->warranty_period) }}">
+                                    <div class="mb-3">
+                                        <label for="warrantyPeriod" class="form-label">Warranty Period (months)</label>
+                                        <input type="number" class="form-control" id="warrantyPeriod" name="warranty_period" value="{{ old('warranty_period', $product->warranty_period) }}">
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="low_stock_threshold">Low Stock Threshold</label>
-                                        <input type="number" class="form-control py-3" name="low_stock_threshold" value="{{ old('low_stock_threshold', $product->low_stock_threshold) }}">
+                                    <div class="mb-3">
+                                        <label for="lowStockThreshold" class="form-label">Low Stock Threshold</label>
+                                        <input type="number" class="form-control" id="lowStockThreshold" name="low_stock_threshold" value="{{ old('low_stock_threshold', $product->low_stock_threshold) }}">
                                     </div>
                                 </div>
 
                                 <!-- Right Column -->
                                 <div class="col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="description">Description</label>
-                                        <textarea class="form-control py-3" name="description" rows="5">{{ old('description', $product->description) }}</textarea>
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Description</label>
+                                        <textarea class="form-control" id="description" name="description" rows="5">{{ old('description', $product->description) }}</textarea>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="specifications">Specifications</label>
-                                        <textarea class="form-control py-3" name="specifications" rows="5">{{ old('specifications', $product->specifications) }}</textarea>
+                                    <div class="mb-3">
+                                        <label for="specifications" class="form-label">Specifications</label>
+                                        <textarea class="form-control" id="specifications" name="specifications" rows="5">{{ old('specifications', $product->specifications) }}</textarea>
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="color">Color</label>
-                                        <input type="text" class="form-control py-3" name="color" value="{{ old('color', $product->color) }}">
+                                    <div class="mb-3">
+                                        <label for="color" class="form-label">Color</label>
+                                        <input type="text" class="form-control" id="color" name="color" value="{{ old('color', $product->color) }}">
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1">Current Image</label><br>
+                                    <div class="mb-3">
+                                        <label class="form-label">Current Image</label><br>
                                         @if($product->image)
                                         <img src="{{ asset('storage/'.$product->image) }}" alt="Product Image" class="img-fluid mb-2" style="max-height: 200px;">
                                         @else
@@ -100,19 +106,18 @@
                                         @endif
                                     </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="small mb-1" for="image">Change Image</label>
-                                        <input type="file" class="form-control py-3" name="image">
+                                    <div class="mb-3">
+                                        <label for="image" class="form-label">Change Image</label>
+                                        <input type="file" class="form-control" id="image" name="image">
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="form-group mt-4 mb-0">
-                                <button type="submit" class="btn btn-primary btn-block">Update Product</button>
-                                <a href="{{ route('all.product') }}" class="btn btn-secondary btn-block mt-2">Cancel</a>
-                            </div>
+                            <!-- Buttons -->
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill mt-3">Update Product</button>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>

@@ -4,33 +4,43 @@
 <main>
     <div class="container mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-7">
+            <div class="col-lg-6">
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                    <div class="card-header">
-                        <h1 class="text-center font-weight-light my-4"><b>Edit Brand</b></h1>
+
+                    <!-- Card Header -->
+                    <div class="card-header text-center bg-light">
+                        <h1 class="my-4"><b>Edit Brand</b></h1>
                     </div>
+
+                    <!-- Card Body -->
                     <div class="card-body">
-                        <x-alert-errors />
+                        <!-- Display Validation Errors -->
+                        <x-alert-errors class="mb-4" />
+
+                        <!-- Edit Brand Form -->
                         <form method="POST" action="{{ route('brands.update', $brand->id) }}">
                             @csrf
                             @method('PUT')
-                            <div class="form-row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="name">Brand Name</label>
-                                        <input class="form-control py-4" name="name" type="text" value="{{ old('name', $brand->name) }}" placeholder="Enter brand name" required />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="description">Description</label>
-                                        <textarea class="form-control py-4" name="description" placeholder="Enter description" rows="3">{{ old('description', $brand->description) }}</textarea>
-                                    </div>
-                                </div>
+
+                            <!-- Brand Name -->
+                            <div class="mb-3">
+                                <label for="brandName" class="form-label">Brand Name</label>
+                                <input type="text" class="form-control" id="brandName" name="name" value="{{ old('name', $brand->name) }}" placeholder="Enter brand name" required>
                             </div>
-                            <button class="btn btn-primary btn-block" type="submit">Update Brand</button>
+
+                            <!-- Brand Description -->
+                            <div class="mb-3">
+                                <label for="brandDescription" class="form-label">Description</label>
+                                <textarea class="form-control" id="brandDescription" name="description" rows="3" placeholder="Enter description">{{ old('description', $brand->description) }}</textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill mt-3">
+                                Update Brand
+                            </button>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>

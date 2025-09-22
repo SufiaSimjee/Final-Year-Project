@@ -2,53 +2,59 @@
 
 @section('content')
 <main>
-    <div class="container">
+    <div class="container mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-7">
+            <div class="col-lg-6">
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                    <div class="card-header">
-                        <h1 class="text-center font-weight-light my-4"><b>Add New Supplier</b></h1>
+                    
+                    <!-- Card Header -->
+                    <div class="card-header text-center bg-light">
+                        <h1 class="my-4"><b>Add New Supplier</b></h1>
                     </div>
+
+                    <!-- Card Body -->
                     <div class="card-body">
-                        <x-alert-errors />
+                        <!-- Display Validation Errors -->
+                        <x-alert-errors class="mb-4" />
+
+                        <!-- Supplier Form -->
                         <form method="POST" action="{{ route('insert.supplier') }}">
                             @csrf
-                            <div class="form-row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="name">Supplier Name</label>
-                                        <input class="form-control py-4" name="name" type="text" placeholder="Enter supplier name" required />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="email">Supplier Email</label>
-                                        <input class="form-control py-4" name="email" type="email" placeholder="Enter email" required />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="company">Company</label>
-                                        <input class="form-control py-4" name="company" type="text" placeholder="Enter company name" />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="address">Address</label>
-                                        <input class="form-control py-4" name="address" type="text" placeholder="Enter address" required />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="small mb-1" for="phone">Phone</label>
-                                        <input class="form-control py-4" name="phone" type="text" placeholder="Enter phone number" required />
-                                    </div>
-                                </div>
+
+                            <!-- Supplier Name -->
+                            <div class="mb-3">
+                                <label for="supplierName" class="form-label">Supplier Name</label>
+                                <input type="text" class="form-control" id="supplierName" name="name" placeholder="Enter supplier name" required>
                             </div>
 
-                            <div class="form-group mt-4 mb-0">
-                                <button class="btn btn-primary btn-block" type="submit">Submit</button>
+                            <!-- Supplier Email -->
+                            <div class="mb-3">
+                                <label for="supplierEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="supplierEmail" name="email" placeholder="Enter email" required>
                             </div>
+
+                            <!-- Company -->
+                            <div class="mb-3">
+                                <label for="supplierCompany" class="form-label">Company</label>
+                                <input type="text" class="form-control" id="supplierCompany" name="company" placeholder="Enter company name">
+                            </div>
+
+                            <!-- Address -->
+                            <div class="mb-3">
+                                <label for="supplierAddress" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="supplierAddress" name="address" placeholder="Enter address" required>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-3">
+                                <label for="supplierPhone" class="form-label">Phone</label>
+                                <input type="text" class="form-control" id="supplierPhone" name="phone" placeholder="Enter phone number" required>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill">
+                                Add Supplier
+                            </button>
                         </form>
                     </div>
                 </div>
