@@ -71,7 +71,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/insert-supplier', [SupplierController::class, 'store'])->name('insert.supplier');
     Route::get('/suppliers/{id}/edit', [SupplierController::class, 'edit'])->name('suppliers.edit');
     Route::put('/suppliers/{id}', [SupplierController::class, 'update'])->name('suppliers.update');
-    Route::get('/delete-supplier/{id}', [SupplierController::class, 'destroy'])->name('suppliers.destroy');
+    Route::delete('/delete-supplier/{id}', [SupplierController::class, 'destroy'])->name('suppliers.destroy');
 
     // ==================== CATEGORIES ====================
     Route::get('/all-categories', [CategoryController::class, 'index'])->name('all.categories');

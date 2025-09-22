@@ -67,53 +67,7 @@
 
                         <div class="sb-sidenav-menu-heading">Interface</div>
 
-                        <!-- User Section -->
-                        @if(in_array(auth()->user()->role, ['admin', 'manager']))
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseUser"
-                            aria-expanded="false">
-                            <div class="sb-nav-link-icon"><i class="fas fa-address-card"></i></div>
-                            User
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseUser" data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('admin.create-employee') }}">New User</a>
-                                <a class="nav-link" href="{{ route('admin.list-employee') }}">User List</a>
-                            </nav>
-                        </div>
-                        @endif
-
-                        <!-- Suppliers -->
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseSupplier"
-                            aria-expanded="false">
-                            <div class="sb-nav-link-icon"><i class="fas fa-truck"></i></div>
-                            Suppliers
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseSupplier" data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('add.supplier') }}">New Supplier</a>
-                                <a class="nav-link" href="{{ route('all.suppliers') }}">Suppliers List</a>
-                                <a class="nav-link" href="{{ route('purchase-orders.pending') }}">Pending Purchase Order</a>
-                            </nav>
-                        </div>
-
-                        <!-- Customers -->
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCustomer"
-                            aria-expanded="false">
-                            <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
-                            Customers
-                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                        </a>
-                        <div class="collapse" id="collapseCustomer" data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('add.customer') }}">New Customer</a>
-                                <a class="nav-link" href="{{ route('all.customers') }}">Customers List</a>
-                                <a class="nav-link" href="{{ route('sales.pending') }}">Pending Customer Order</a>
-                            </nav>
-                        </div>
-
-                        <!-- Inventory -->
+                                                <!-- Inventory -->
                         <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseInventory"
                             aria-expanded="false">
                             <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
@@ -123,7 +77,7 @@
                         <div class="collapse" id="collapseInventory" data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="{{ route('add.product') }}">New Product</a>
-                                <a class="nav-link" href="{{ route('all.product') }}">Stock Report</a>
+                                <a class="nav-link" href="{{ route('all.product') }}">Inventory List</a>
                             </nav>
                         </div>
 
@@ -154,6 +108,52 @@
                                 <a class="nav-link" href="{{ route('all.brands') }}">Brands List</a>
                             </nav>
                         </div>
+
+                        <!-- Suppliers -->
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseSupplier"
+                            aria-expanded="false">
+                            <div class="sb-nav-link-icon"><i class="fas fa-truck"></i></div>
+                            Purchase Order
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseSupplier" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.supplier') }}">New Supplier</a>
+                                <a class="nav-link" href="{{ route('all.suppliers') }}">Suppliers List</a>
+                                <a class="nav-link" href="{{ route('purchase-orders.pending') }}">Pending Purchase Order</a>
+                            </nav>
+                        </div>
+
+                        <!-- Customers -->
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCustomer"
+                            aria-expanded="false">
+                            <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                            Customers
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseCustomer" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('add.customer') }}">New Customer</a>
+                                <a class="nav-link" href="{{ route('all.customers') }}">Customers List</a>
+                                <a class="nav-link" href="{{ route('sales.pending') }}">Pending Customer Order</a>
+                            </nav>
+                        </div>
+
+                         <!-- User Section -->
+                        @if(in_array(auth()->user()->role, ['admin', 'manager']))
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseUser"
+                            aria-expanded="false">
+                            <div class="sb-nav-link-icon"><i class="fas fa-address-card"></i></div>
+                            User
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseUser" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{{ route('admin.create-employee') }}">New User</a>
+                                <a class="nav-link" href="{{ route('admin.list-employee') }}">User List</a>
+                            </nav>
+                        </div>
+                        @endif
 
                     </div>
                 </div>
