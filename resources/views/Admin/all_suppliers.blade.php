@@ -43,7 +43,6 @@
                         <td>{{ $row->email }}</td>
                         <td>{{ $row->company }}</td>
                         <td>{{ $row->address }}</td>
-
                         <td>{{ $row->phone }}</td>
                         <td>
                             <div class="d-flex flex-wrap gap-1 align-items-center">

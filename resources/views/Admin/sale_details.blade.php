@@ -6,11 +6,12 @@
         <div class="row justify-content-center">
             <div class="col-lg-10">
                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                    <div class="card-header">
-                        <h3 class="text-center my-4">Sale Details - ID #{{ $sale->id }}</h3>
+                    <div class="card-header text-center">
+                        <h3 class="my-4">Sale Details - ID #{{ $sale->id }}</h3>
                     </div>
                     <div class="card-body">
-                        <!-- Customer Info -->
+
+                        {{-- Customer Info --}}
                         <h5>Customer Information</h5>
                         <table class="table table-bordered">
                             <tr>
@@ -27,7 +28,7 @@
                             </tr>
                         </table>
 
-                        <!-- Sale Info -->
+                        {{-- Sale Info --}}
                         <h5 class="mt-4">Sale Information</h5>
 
                         <form action="{{ route('sales.update_status', $sale->id) }}" method="POST">
@@ -45,17 +46,16 @@
                                 <tr>
                                     <th>Order Status</th>
                                     <td>
-                                        <select name="order_status" class="form-control">
+                                        <select name="order_status" class="form-select">
                                             <option value="pending" {{ $sale->order_status == 'pending' ? 'selected' : '' }}>Pending</option>
                                             <option value="completed" {{ $sale->order_status == 'completed' ? 'selected' : '' }}>Completed</option>
-
                                         </select>
                                     </td>
                                 </tr>
                                 <tr>
                                     <th>Payment Status</th>
                                     <td>
-                                        <select name="payment_status" class="form-control">
+                                        <select name="payment_status" class="form-select">
                                             <option value="pending" {{ $sale->payment_status == 'pending' ? 'selected' : '' }}>Pending</option>
                                             <option value="paid" {{ $sale->payment_status == 'paid' ? 'selected' : '' }}>Paid</option>
                                         </select>
@@ -70,7 +70,7 @@
                         </form>
 
                         @if(in_array(auth()->user()->role, ['admin', 'manager']))
-                        <!-- Employee Info -->
+                        {{-- Employee Info --}}
                         <h5 class="mt-4">Employee Information</h5>
                         <table class="table table-bordered">
                             <tr>
@@ -84,12 +84,11 @@
                         </table>
                         @endif
 
-
-                        <!-- Products in Sale -->
+                        {{-- Products in Sale --}}
                         <h5 class="mt-4">Products</h5>
                         <div class="table-responsive">
                             <table class="table table-bordered">
-                                <thead class="thead-dark">
+                                <thead class="table-dark">
                                     <tr>
                                         <th>#</th>
                                         <th>Product Name</th>
@@ -111,9 +110,11 @@
                                 </tbody>
                             </table>
                         </div>
-                        <a href="{{ route('sales.invoice.pdf', $sale->id) }}" target="_blank" class="btn btn-success">
-                            <i class="fas fa-download"></i> Download Invoice PDF
+
+                        <a href="{{ route('sales.invoice.pdf', $sale->id) }}" target="_blank" class="btn btn-success mt-3">
+                            <i class="fas fa-download me-1"></i> Download Invoice PDF
                         </a>
+
                     </div>
                 </div>
             </div>

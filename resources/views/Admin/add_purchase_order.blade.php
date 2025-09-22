@@ -19,12 +19,12 @@
                         <ul class="nav nav-tabs" id="purchaseTab" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active fw-semibold" id="new-order-tab" data-bs-toggle="tab" data-bs-target="#new-order" type="button" role="tab">
-                                    New Purchase
+                                  <i class="fas fa-cart-plus me-1"></i>    New Purchase
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link fw-semibold" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">
-                                    Purchase History
+                                      <i class="fas fa-history me-1"></i>  Purchase History
                                 </button>
                             </li>
                         </ul>
