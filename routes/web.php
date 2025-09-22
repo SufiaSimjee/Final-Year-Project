@@ -11,6 +11,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryChartController;
 use App\Http\Controllers\BrandChartController;
+use App\Http\Controllers\SupplierChartController;
 
 // get dashboard if logged in
 Route::get('/', function () {
@@ -101,6 +102,8 @@ Route::middleware(['auth'])->group(function () {
      ->name('category.chart');
     Route::get('/brand-chart', [BrandChartController::class, 'getBrandChart'])
      ->name('brand.chart');
+    Route::get('/top-suppliers', [SupplierChartController::class, 'topSuppliersChart'])->name('suppliers.chart');
+
 
 });
 

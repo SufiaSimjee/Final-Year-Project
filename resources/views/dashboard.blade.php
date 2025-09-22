@@ -36,6 +36,7 @@
                     </div>
                 </div>
 
+
             </div>
 
             {{-- Right Column --}}
@@ -43,6 +44,7 @@
                 @include('admin.dashboard.system_user')
                 @include('admin.dashboard.monthly_purchases_chart')
                 @include('admin.dashboard.monthly_sales_chart')
+                @include('admin.dashboard.supplier_chart')
             </div>
 
         </div>
