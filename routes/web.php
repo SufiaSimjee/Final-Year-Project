@@ -9,6 +9,8 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CategoryChartController;
+use App\Http\Controllers\BrandChartController;
 
 // get dashboard if logged in
 Route::get('/', function () {
@@ -93,7 +95,13 @@ Route::middleware(['auth'])->group(function () {
     //--------------------- total products in brand and category -------------------------
     Route::get('/brands/{id}/products', [ProductController::class, 'productsByBrand'])->name('brands.products');
     Route::get('/categories/{id}/products', [ProductController::class, 'productsByCategory'])->name('categories.products');
-});
 
+    //------------------------- Category and brand pie chart -----------------------------------
+    Route::get('/category-chart', [CategoryChartController::class, 'getCategoryChart'])
+     ->name('category.chart');
+    Route::get('/brand-chart', [BrandChartController::class, 'getBrandChart'])
+     ->name('brand.chart');
+
+});
 
 require __DIR__ . '/auth.php';
