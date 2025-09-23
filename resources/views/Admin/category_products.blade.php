@@ -134,7 +134,7 @@
             {
                 extend: 'colvis',
                 text: '<i class="fa fa-eye me-1"></i> Columns',
-                className: 'btn btn-sm btn-dark'
+                className: 'btn btn-sm btn-light'
             }
         ]
     });

@@ -62,7 +62,7 @@
     $(document).ready(function() {
         $('#pendingPurchaseTable').DataTable({
             columnDefs: [
-                { orderable: false, targets: [4] } // Action column not sortable
+                { orderable: false, targets: [4] } 
             ],
             dom: "<'row mb-3'<'col-md-4 d-flex align-items-center'l><'col-md-4 d-flex justify-content-center mb-2 mb-md-0'B><'col-md-4 d-flex justify-content-end'f>>" +
                  "<'row'<'col-12'tr>>" +
@@ -89,11 +89,11 @@
                 {
                     extend: 'colvis',
                     text: '<i class="fa fa-eye me-1"></i> Columns',
-                    className: 'btn btn-sm btn-dark',
+                    className: 'btn btn-sm btn-light',
                     exportOptions: { columns: ':not(:last-child)' }
                 }
             ],
-            order: [[0, 'desc']] // Default order by Purchase ID descending
+            order: [[0, 'desc']] 
         });
     });
 </script>

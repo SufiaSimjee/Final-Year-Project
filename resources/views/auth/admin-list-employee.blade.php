@@ -138,7 +138,7 @@
             },
             {
                 extend: 'colvis',
-                className: 'btn btn-sm btn-dark',
+                className: 'btn btn-sm btn-light',
                 text: '<i class="fa fa-eye"></i> Columns',
                 exportOptions: {
                 columns: ':not(:last-child)' 
