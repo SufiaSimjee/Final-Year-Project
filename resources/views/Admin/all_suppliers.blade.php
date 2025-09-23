@@ -47,7 +47,7 @@
                         <td>
                             <div class="d-flex flex-wrap gap-1 align-items-center">
                                 <!-- Purchase Order Button -->
-                                <a href="{{ route('purchase-orders.create', $row->id) }}" class="btn btn-sm btn-primary">
+                                <a href="{{ route('purchase-orders.create', $row->id) }}" class="btn btn-sm btn-dark">
                                     <i class="fas fa-shopping-cart me-1"></i> Purchase
                                 </a>
 

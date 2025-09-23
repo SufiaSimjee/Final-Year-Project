@@ -86,8 +86,8 @@
                                     </div>
 
                                     <div class="text-end">
-                                        <button type="submit" class="btn btn-primary w-100">
-                                            <i class="fas fa-cart-plus me-1"></i> Place Order
+                                        <button type="submit" class="btn btn-dark w-100">
+                                            <i class="fas fa-cart-plus me-1"></i> Submit Customer Order
                                         </button>
                                     </div>
                                 </form>

@@ -45,7 +45,7 @@
                         <td>
 
                             <!-- Add Order -->
-                            <a href="{{ route('sales.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-primary">
+                            <a href="{{ route('sales.create', ['customer_id' => $customer->id]) }}" class="btn btn-sm btn-dark">
                                 <i class="fas fa-cart-plus me-1"></i> Add Order
                             </a>
 
