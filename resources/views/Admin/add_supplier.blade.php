@@ -52,7 +52,7 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <button type="submit" class="btn btn-primary w-100 rounded-pill">
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill">
                                 Add Supplier
                             </button>
                         </form>

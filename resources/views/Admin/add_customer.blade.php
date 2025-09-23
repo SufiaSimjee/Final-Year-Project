@@ -46,7 +46,7 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <button type="submit" class="btn btn-primary w-100 rounded-pill mt-3">
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill mt-3">
                                 Add Customer
                             </button>
                         </form>

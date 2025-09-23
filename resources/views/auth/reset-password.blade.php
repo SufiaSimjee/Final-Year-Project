@@ -54,7 +54,7 @@
 
                     <!-- Submit Button -->
                     <div class="d-grid mb-4">
-                        <button type="submit" class="btn btn-primary rounded-pill py-2">
+                        <button type="submit" class="btn btn-dark rounded-pill py-2">
                             Reset Password
                         </button>
                     </div>

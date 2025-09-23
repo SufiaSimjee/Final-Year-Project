@@ -77,7 +77,7 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <button class="btn btn-primary w-100 py-2 rounded-pill" type="submit">Add New User</button>
+                            <button class="btn btn-dark w-100 py-2 rounded-pill" type="submit">Add New User</button>
                         </form>
 
                         <!-- Info Text -->

@@ -56,7 +56,7 @@
             <a href="{{ route('password.request') }}" class="small text-decoration-none">Forgot Password?</a>
           </div>
 
-          <button type="submit" class="btn btn-primary w-100 rounded-pill py-2">Log In</button>
+          <button type="submit" class="btn btn-dark w-100 rounded-pill py-2">Log In</button>
         </form>
 
         <p class="text-center text-muted mt-4 small mb-0">© 2025 Zaw Min Mobile Inventory System</p>

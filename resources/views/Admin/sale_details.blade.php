@@ -66,7 +66,7 @@
                                     <td>{{ $sale->created_at->format('d-m-Y H:i') }}</td>
                                 </tr>
                             </table>
-                            <button type="submit" class="btn btn-primary">Update Status</button>
+                            <button type="submit" class="btn btn-warning">Update Status</button>
                         </form>
 
                         @if(in_array(auth()->user()->role, ['admin', 'manager']))

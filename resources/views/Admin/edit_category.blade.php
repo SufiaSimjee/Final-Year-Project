@@ -35,7 +35,7 @@
                             </div>
 
                             <!-- Buttons -->
-                            <button type="submit" class="btn btn-primary w-100 rounded-pill mt-3">
+                            <button type="submit" class="btn btn-warning w-100 rounded-pill mt-3">
                                 Update Category
                             </button>
                             
