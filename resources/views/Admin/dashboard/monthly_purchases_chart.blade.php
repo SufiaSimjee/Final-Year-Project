@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     datasets: [{
                         label: 'Spend',
                         data: Object.values(data),
-                           borderColor: '#17a2b8', 
+                        borderColor: '#17a2b8', 
                         backgroundColor: 'rgba(13,110,253,0.2)',
                         fill: true,
                         tension: 0.3

@@ -27,6 +27,9 @@ class DashboardController extends Controller
         $totalManagers = User::where('role', 'manager')->count();
         $totalEmployees = User::where('role', 'employee')->count();
 
+        // Total Inventory Value
+        $totalInventoryValue = Product::sum(DB::raw('stock_quantity * sale_price'));
+
         // Low-stock products
         $lowStockProducts = Product::whereColumn('stock_quantity', '<', 'low_stock_threshold')
             ->select('id', 'product_code', 'name', 'stock_quantity', 'low_stock_threshold', 'image')
@@ -78,6 +81,7 @@ class DashboardController extends Controller
             'totalCustomers',
             'totalManagers',
             'totalEmployees',
+            'totalInventoryValue', 
             'lowStockProducts',
             'mostBoughtProduct',
             'leastBoughtProduct',
@@ -85,7 +89,6 @@ class DashboardController extends Controller
             'leastSoldProduct'
         ));
     }
-
     public function lowStockProducts()
     {
         $lowStockProducts = Product::whereColumn('stock_quantity', '<', 'low_stock_threshold')
