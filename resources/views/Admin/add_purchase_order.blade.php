@@ -99,7 +99,7 @@
                                                 <tr>
                                                     <td>{{ $order->id }}</td>
                                                     <td>{{ $order->total_quantity }}</td>
-                                                    <td>${{ number_format($order->total_price, 2) }}</td>
+                                                    <td>MMK{{ number_format($order->total_price, 2) }}</td>
                                                     <td>
                                                         <a href="{{ route('purchase-orders.show', $order->id) }}" class="btn btn-sm btn-info">
                                                             <i class="fas fa-eye me-1"></i>  View Details

@@ -43,7 +43,7 @@
                         <td>{{ $product->name }}</td>
                         <td>{{ $product->description }}</td>
                         <td>{{ $product->stock_quantity }}</td>
-                        <td>{{number_format($product->sale_price, 2)}}</td>
+                        <td>MMK {{number_format($product->sale_price, 2)}}</td>
                         <td>
                             <!-- Edit Button -->
                             <a href="{{ route('edit.product', $product->id) }}" class="btn btn-sm btn-warning me-1">
@@ -96,7 +96,7 @@
     $('#productsTable').DataTable({
         columnDefs: [{
             orderable: false,
-            targets: [4] // Disable sorting on Action column
+            targets: [5] // Disable sorting on Action column
         }],
         dom: "<'row mb-3'<'col-md-4 d-flex align-items-center'l><'col-md-4 d-flex justify-content-center mb-2 mb-md-0'B><'col-md-4 d-flex justify-content-end'f>>" +
              "<'row'<'col-12'tr>>" +

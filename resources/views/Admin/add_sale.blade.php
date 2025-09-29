@@ -110,7 +110,7 @@
                                             <tr>
                                                 <td>{{ $sale->id }}</td>
                                                 <td>{{ $sale->total_quantity }}</td>
-                                                <td>${{ number_format($sale->total_price,2) }}</td>
+                                                <td>MMK{{ number_format($sale->total_price,2) }}</td>
                                                 <td>
                                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-info">
                                                         <i class="fas fa-eye me-1"></i> View Details

@@ -62,7 +62,7 @@
                                 </tr>
                                 <tr>
                                     <th>Total Price</th>
-                                    <td>{{ number_format($purchaseOrder->total_price,2) }}</td>
+                                    <td>MMK {{ number_format($purchaseOrder->total_price,2) }}</td>
                                 </tr>
                                 <tr>
                                     <th>Order Status</th>
@@ -109,8 +109,8 @@
                                         <td>{{ $index + 1 }}</td>
                                         <td>{{ $item->product->name }}</td>
                                         <td>{{ $item->quantity }}</td>
-                                        <td>{{ number_format($item->price, 2) }}</td>
-                                        <td>{{ number_format($item->subtotal, 2) }}</td>
+                                        <td>MMK {{ number_format($item->price, 2) }}</td>
+                                        <td>MMK {{ number_format($item->subtotal, 2) }}</td>
                                     </tr>
                                     @endforeach
                                 </tbody>
