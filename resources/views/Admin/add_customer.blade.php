@@ -49,6 +49,7 @@
                             <button type="submit" class="btn btn-dark w-100 rounded-pill mt-3">
                                 Add Customer
                             </button>
+                            <button type="reset" class="btn btn-secondary w-100 rounded-pill mt-3">Reset</button>
                         </form>
                     </div>
 
