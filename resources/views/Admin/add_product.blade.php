@@ -18,7 +18,7 @@
                         <x-alert-errors class="mb-4" />
 
                         <!-- Product Form -->
-                        <form method="POST" action="{{ url('/insert-product') }}" enctype="multipart/form-data">
+                      <form method="POST" action="{{ url('/insert-product') }}" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
                                 <!-- Left Column -->
@@ -100,6 +100,7 @@
 
                             <!-- Submit Button -->
                             <button type="submit" class="btn btn-dark w-100 rounded-pill mt-3">Add Product</button>
+                            <button type="reset" class="btn btn-secondary w-100 rounded-pill mt-3">Reset</button>
                         </form>
                     </div>
 

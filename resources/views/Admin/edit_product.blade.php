@@ -115,6 +115,7 @@
 
                             <!-- Buttons -->
                             <button type="submit" class="btn btn-warning w-100 rounded-pill mt-3">Update Product</button>
+                            <button type="reset" class="btn btn-secondary w-100 rounded-pill mt-3">Reset</button>
                         </form>
                     </div>
 

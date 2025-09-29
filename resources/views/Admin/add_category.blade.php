@@ -35,7 +35,7 @@
 
                             <!-- Submit Button -->
                             <button type="submit" class="btn btn-dark w-100 rounded-pill">
-                                Submit
+                                Add Category
                             </button>
                         </form>
                     </div>
