@@ -22,11 +22,11 @@
                 <!-- Validation Errors -->
                 @if ($errors->any())
                 <div class="alert alert-danger small mb-3">
-                    <ul class="mb-0">
+                    <div class="mb-0">
                         @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
+                        <div>{{ $error }}</div>
                         @endforeach
-                    </ul>
+                    </div>
                 </div>
                 @endif
 
