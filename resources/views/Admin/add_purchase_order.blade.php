@@ -19,12 +19,12 @@
                         <ul class="nav nav-tabs" id="purchaseTab" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active fw-semibold" id="new-order-tab" data-bs-toggle="tab" data-bs-target="#new-order" type="button" role="tab">
-                                  <i class="fas fa-cart-plus me-1"></i>    New Purchase
+                                  <i class="fas fa-cart-plus me-1"></i> New Purchase
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link fw-semibold" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">
-                                      <i class="fas fa-history me-1"></i>  Purchase History
+                                      <i class="fas fa-history me-1"></i> Purchase History
                                 </button>
                             </li>
                         </ul>
@@ -119,7 +119,7 @@
                             <div class="tab-pane fade" id="history" role="tabpanel">
                                 <div class="table-responsive mt-3">
                                     <table class="table table-bordered table-hover" id="historyTable" width="100%" cellspacing="0">
-                                        <thead class="table-light" >
+                                        <thead class="table-light">
                                             <tr>
                                                 <th>ID</th>
                                                 <th>Total Quantity</th>
@@ -135,7 +135,7 @@
                                                     <td>MMK{{ number_format($order->total_price, 2) }}</td>
                                                     <td>
                                                         <a href="{{ route('purchase-orders.show', $order->id) }}" class="btn btn-sm btn-info">
-                                                            <i class="fas fa-eye me-1"></i>  View Details
+                                                            <i class="fas fa-eye me-1"></i> View Details
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -246,6 +246,41 @@ $(document).ready(function () {
     $(document).on('click', '.remove-product', function() {
         $(this).closest('.product-item').remove();
         updateTotals();
+    });
+
+    // --- Initialize DataTable for Purchase History ---
+    $('#historyTable').DataTable({
+        columnDefs: [
+            { orderable: false, targets: [3] } // Action column not sortable
+        ],
+        dom: "<'row mb-3'<'col-md-4'l><'col-md-4 text-center'B><'col-md-4'f>>" +
+             "<'row'<'col-12'tr>>" +
+             "<'row mt-3'<'col-md-5'i><'col-md-7'p>>",
+        buttons: [
+            {
+                extend: 'copyHtml5',
+                text: '<i class="fa fa-copy me-1"></i> Copy',
+                className: 'btn btn-sm btn-secondary me-1',
+                exportOptions: { columns: ':not(:last-child)' }
+            },
+            {
+                extend: 'excelHtml5',
+                text: '<i class="fa fa-file-excel me-1"></i> Excel',
+                className: 'btn btn-sm btn-success me-1',
+                exportOptions: { columns: ':not(:last-child)' }
+            },
+            {
+                extend: 'pdfHtml5',
+                text: '<i class="fa fa-file-pdf me-1"></i> PDF',
+                className: 'btn btn-sm btn-danger me-1',
+                exportOptions: { columns: ':not(:last-child)' }
+            },
+            {
+                extend: 'colvis',
+                text: '<i class="fa fa-eye me-1"></i> Columns',
+                className: 'btn btn-sm btn-light'
+            }
+        ]
     });
 
 });

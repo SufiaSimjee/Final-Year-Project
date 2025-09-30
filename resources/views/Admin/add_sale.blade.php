@@ -281,6 +281,41 @@ $(document).ready(function() {
         updateTotals();
     });
 
+    // --- Initialize DataTable for Order History ---
+    $('#historyTable').DataTable({
+        columnDefs: [
+            { orderable: false, targets: [3] } // Disable sorting for Action column
+        ],
+        dom: "<'row mb-3'<'col-md-4'l><'col-md-4 text-center'B><'col-md-4'f>>" +
+             "<'row'<'col-12'tr>>" +
+             "<'row mt-3'<'col-md-5'i><'col-md-7'p>>",
+        buttons: [
+            {
+                extend: 'copyHtml5',
+                text: '<i class="fa fa-copy me-1"></i> Copy',
+                className: 'btn btn-sm btn-secondary me-1',
+                exportOptions: { columns: ':not(:last-child)' }
+            },
+            {
+                extend: 'excelHtml5',
+                text: '<i class="fa fa-file-excel me-1"></i> Excel',
+                className: 'btn btn-sm btn-success me-1',
+                exportOptions: { columns: ':not(:last-child)' }
+            },
+            {
+                extend: 'pdfHtml5',
+                text: '<i class="fa fa-file-pdf me-1"></i> PDF',
+                className: 'btn btn-sm btn-danger me-1',
+                exportOptions: { columns: ':not(:last-child)' }
+            },
+            {
+                extend: 'colvis',
+                text: '<i class="fa fa-eye me-1"></i> Columns',
+                className: 'btn btn-sm btn-light'
+            }
+        ]
+    });
+
 });
 </script>
 @endsection
