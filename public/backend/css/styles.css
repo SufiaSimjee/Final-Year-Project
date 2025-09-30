@@ -954,3 +954,108 @@ body {
 
  /* wireframe sidebar */
 /* wireframe sidebar */
+.sb-topnav.navbar-dark #sidebarToggle {
+  color: rgba(108, 108, 108, 0.7); /* subtle gray toggle */
+}
+.sb-topnav.navbar-light #sidebarToggle {
+  color: #4a4a4a; /* darker gray toggle */
+}
+
+.sb-sidenav {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-wrap: nowrap;
+  font-family: 'Arial', sans-serif; /* wireframe style font */
+}
+
+.sb-sidenav .sb-sidenav-menu {
+  flex-grow: 1;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .sb-sidenav-menu-heading {
+  padding: 1.75rem 1rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #a0a0a0; /* light gray headings */
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link {
+  display: flex;
+  align-items: center;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  position: relative;
+  color: #6c6c6c; /* main link color */
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link .sb-nav-link-icon {
+  font-size: 0.9rem;
+  color: #a0a0a0; /* icon gray */
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link .sb-sidenav-collapse-arrow {
+  display: inline-block;
+  margin-left: auto;
+  transition: transform 0.15s ease;
+  color: #a0a0a0;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link.collapsed .sb-sidenav-collapse-arrow {
+  transform: rotate(-90deg);
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .sb-sidenav-menu-nested {
+  margin-left: 1.5rem;
+  flex-direction: column;
+}
+
+.sb-sidenav .sb-sidenav-footer {
+  padding: 0.75rem;
+  flex-shrink: 0;
+  background-color: #d6d6d6; /* footer light gray */
+  color: #6c6c6c;
+}
+
+.sb-sidenav-dark {
+  background-color: #e0e0e0; /* grayish background */
+  color: #6c6c6c; /* main text gray */
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .sb-sidenav-menu-heading {
+  color: #a0a0a0; /* heading gray */
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link {
+  color: #6c6c6c; /* link gray */
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-nav-link-icon {
+  color: #a0a0a0; /* icon gray */
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-sidenav-collapse-arrow {
+  color: #a0a0a0;
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link:hover {
+  color: #4a4a4a; /* slightly darker gray on hover */
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link.active {
+  color: #333333; /* active link darker */
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
+  color: #333333; /* active icon darker */
+}
+
+.sb-sidenav-dark .sb-sidenav-footer {
+  background-color: #d6d6d6; /* footer gray */
+}
