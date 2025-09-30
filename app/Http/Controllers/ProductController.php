@@ -36,7 +36,8 @@ class ProductController extends Controller
             'sale_price' => 'required|numeric',
             'warranty_period' => 'nullable|integer|max:12',
             'low_stock_threshold' => 'required|integer',
-            'image' => 'nullable|image',
+            'image' => 'required|mimes:jpeg,jpg,png|max:2048',
+
         ]);
 
         try {
