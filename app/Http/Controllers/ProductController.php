@@ -60,9 +60,11 @@ class ProductController extends Controller
                 'brand_id' => $request->input('brand_id'),
             ]);
 
-            // send email
+            // Check if the product stock has fallen below the defined low stock threshold
             if ($product->stock_quantity <= $product->low_stock_threshold) {
+                // Retrieve all users with roles 'admin' or 'manager' to notify them
                 $users = User::whereIn('role', ['admin', 'manager'])->get();
+                 // Send a low stock notification email to each admin and manager
                 foreach ($users as $user) {
                     Mail::to($user->email)->send(new LowStockNotification($product));
                 }
