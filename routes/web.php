@@ -31,6 +31,22 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/update-product/{id}', [ProductController::class, 'update'])->name('update.product');
     Route::delete('/delete-product/{id}', [ProductController::class, 'destroy'])->name('delete.product');
 
+    // ==================== CATEGORIES ====================
+    Route::get('/all-categories', [CategoryController::class, 'index'])->name('all.categories');
+    Route::get('/add-category', [CategoryController::class, 'create'])->name('add.category');
+    Route::post('/insert-category', [CategoryController::class, 'store'])->name('insert.category');
+    Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+    Route::put('/categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/delete-category/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+    // ==================== BRANDS ====================
+    Route::get('/all-brands', [BrandController::class, 'index'])->name('all.brands');
+    Route::get('/add-brand', [BrandController::class, 'create'])->name('add.brand');
+    Route::post('/insert-brand', [BrandController::class, 'store'])->name('insert.brand');
+    Route::get('/brands/{id}/edit', [BrandController::class, 'edit'])->name('brands.edit');
+    Route::put('/brands/{id}', [BrandController::class, 'update'])->name('brands.update');
+    Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
+
     // ==================== PURCHASES ====================
     // Purchase Orders
     Route::get('purchase-orders/create/{supplier_id}', [PurchaseOrderController::class, 'create'])
@@ -72,22 +88,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/suppliers/{id}/edit', [SupplierController::class, 'edit'])->name('suppliers.edit');
     Route::put('/suppliers/{id}', [SupplierController::class, 'update'])->name('suppliers.update');
     Route::delete('/delete-supplier/{id}', [SupplierController::class, 'destroy'])->name('suppliers.destroy');
-
-    // ==================== CATEGORIES ====================
-    Route::get('/all-categories', [CategoryController::class, 'index'])->name('all.categories');
-    Route::get('/add-category', [CategoryController::class, 'create'])->name('add.category');
-    Route::post('/insert-category', [CategoryController::class, 'store'])->name('insert.category');
-    Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
-    Route::put('/categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
-    Route::delete('/delete-category/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
-
-    // ==================== BRANDS ====================
-    Route::get('/all-brands', [BrandController::class, 'index'])->name('all.brands');
-    Route::get('/add-brand', [BrandController::class, 'create'])->name('add.brand');
-    Route::post('/insert-brand', [BrandController::class, 'store'])->name('insert.brand');
-    Route::get('/brands/{id}/edit', [BrandController::class, 'edit'])->name('brands.edit');
-    Route::put('/brands/{id}', [BrandController::class, 'update'])->name('brands.update');
-    Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
 
     // -------------------------------- Chart Data endpoints ---------------------------------
     Route::get('/dashboard/monthly-revenue', [DashboardController::class, 'getMonthlyRevenue']);
