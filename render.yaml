@@ -1,0 +1,102 @@
+services:
+  # 1️⃣ Laravel application
+  - type: web
+    name: zaw-min-mobile
+    env: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    buildCommand: chmod +x scripts/00-laravel-deploy.sh && /scripts/00-laravel-deploy.sh
+    startCommand: /start.sh
+    envVars:
+      # Laravel app configuration
+      - key: APP_NAME
+        value: Zaw Min Mobile
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        value: https://zawminmobile.onrender.com
+      - key: LOG_CHANNEL
+        value: stderr
+
+      # Database connection
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        fromDatabase:
+          name: zmm-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: zmm-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: zmm-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: zmm-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: zmm-db
+          property: password
+
+      # Mail settings (non-sensitive shown here, sensitive ones set manually)
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: 587
+      - key: MAIL_USERNAME
+        value: sufiasimjee098@gmail.com
+      - key: MAIL_ENCRYPTION
+        value: tls
+      - key: MAIL_FROM_ADDRESS
+        value: sufiasimjee098@gmail.com
+      - key: MAIL_FROM_NAME
+        value: Zaw Min Mobile
+
+      # Sensitive secret values (set manually in dashboard)
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: APP_KEY
+        sync: false
+
+  # 2️⃣ Managed MySQL database
+  - type: pserv
+    name: zmm-db
+    plan: free
+    runtime: mysql
+    databaseName: ZMM
+    user: root
+
+  # 3️⃣ phpMyAdmin web interface
+  - type: web
+    name: phpmyadmin-zmm
+    env: docker
+    plan: free
+    dockerfilePath: ./phpmyadmin.Dockerfile
+    envVars:
+      - key: PMA_HOST
+        fromDatabase:
+          name: zmm-db
+          property: host
+      - key: PMA_PORT
+        fromDatabase:
+          name: zmm-db
+          property: port
+      - key: PMA_USER
+        fromDatabase:
+          name: zmm-db
+          property: user
+      - key: PMA_PASSWORD
+        fromDatabase:
+          name: zmm-db
+          property: password
+      - key: PMA_ARBITRARY
+        value: 0
