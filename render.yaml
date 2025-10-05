@@ -1,5 +1,16 @@
+# --------------------------
+# Render Managed Database
+# --------------------------
+databases:
+  - name: zmm-db
+    engine: mysql
+    plan: free
+    version: 8
+
+# --------------------------
+# Laravel Web App
+# --------------------------
 services:
-  # 1️⃣ Laravel application
   - type: web
     name: zaw-min-mobile
     env: docker
@@ -9,7 +20,7 @@ services:
     buildCommand: chmod +x scripts/00-laravel-deploy.sh && /scripts/00-laravel-deploy.sh
     startCommand: /start.sh
     envVars:
-      # Laravel app configuration
+      # Laravel general settings
       - key: APP_NAME
         value: Zaw Min Mobile
       - key: APP_ENV
@@ -21,7 +32,7 @@ services:
       - key: LOG_CHANNEL
         value: stderr
 
-      # Database connection
+      # Database connection (pull from Render managed DB)
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
@@ -45,7 +56,7 @@ services:
           name: zmm-db
           property: password
 
-      # Mail settings (non-sensitive shown here, sensitive ones set manually)
+      # Mail settings
       - key: MAIL_MAILER
         value: smtp
       - key: MAIL_HOST
@@ -61,21 +72,15 @@ services:
       - key: MAIL_FROM_NAME
         value: Zaw Min Mobile
 
-      # Sensitive secret values (set manually in dashboard)
-      - key: MAIL_PASSWORD
-        sync: false
+      # Sensitive secrets to set manually in dashboard
       - key: APP_KEY
         sync: false
+      - key: MAIL_PASSWORD
+        sync: false
 
-  # 2️⃣ Managed MySQL database
-  - type: pserv
-    name: zmm-db
-    plan: free
-    runtime: mysql
-    databaseName: ZMM
-    user: root
-
-  # 3️⃣ phpMyAdmin web interface
+# --------------------------
+# phpMyAdmin Web Interface
+# --------------------------
   - type: web
     name: phpmyadmin-zmm
     env: docker
