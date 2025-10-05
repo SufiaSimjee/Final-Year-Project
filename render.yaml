@@ -1,13 +1,4 @@
 # --------------------------
-# Render Managed Database
-# --------------------------
-databases:
-  - name: zmm-db
-    engine: mysql
-    plan: free
-    version: 8
-
-# --------------------------
 # Laravel Web App
 # --------------------------
 services:
